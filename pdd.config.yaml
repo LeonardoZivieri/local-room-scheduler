@@ -1,0 +1,48 @@
+# PDD configuration. Written by /pdd:status when PDD is set up, edited in /pdd:doc sessions.
+# Comments go on their own line: pdd.py ignores text after "#" only when it is preceded by a space.
+product: "local-room-scheduler"
+description: "Agendamento de salas de reunião da empresa, substituindo a planilha mensal preenchida à mão."
+# Language of every generated document (en, pt-BR, es, ...)
+language: pt-BR
+default_branch: main
+
+# archive, customer_draft and customer_published default to <docs>/archive, <docs>/customer/draft
+# and <docs>/customer/published; set them only to use other folders.
+paths:
+  docs: docs
+  contracts: contracts
+
+# How the company talks to customers (internal users: help page and release notes)
+channels: [knowledge_base, changelog]
+
+# How tickets are created, found and closed (the adapter names the tool and the project)
+tickets:
+  adapter: .pdd/adapters/tickets.md
+
+# Where pdd check looks for code and tests. One AnalogJS app (Angular pages and Nitro API routes
+# under src/); unit tests are *.spec.ts files next to the code, end-to-end tests under e2e/.
+services:
+  - name: app
+    code: src
+    tests: e2e
+
+# Context-free review (R13). model: inherit, or a model alias such as sonnet or opus.
+review:
+  gates: [prd, design]
+  model: inherit
+  # The team's own questions, added to the critique checklist of each type. Add one whenever a gap
+  # found after approval is something the review should have caught.
+  extra_checks:
+    prd: []
+    design: []
+    adr: []
+
+checks:
+  # When enabled, pdd check --base runs the command on the changed code files: {files} becomes one
+  # shell-quoted, comma-separated word (empty when there is no --base).
+  mutation:
+    enabled: false
+    command: "npx stryker run --mutate {files}"
+  # Weekly semantic drift check, run with /pdd:status semantic.
+  semantic_periodic:
+    enabled: false

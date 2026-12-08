@@ -1,0 +1,134 @@
+---
+id: SYS-PLATFORM
+type: system-doc
+title: Plataforma
+description: Como o sistema de agendamento de salas é montado e implantado, e as convenções que toda parte dele segue (dados, horários, erros, autenticação, e-mail, backup).
+version: 1.0.0
+status: approved
+owner: Tech lead
+serves: []
+---
+
+# Plataforma
+
+Como o sistema é organizado e quais cuidados cada prática compartilhada exige. Por que cada escolha foi feita está nas ADRs citadas aqui. O que ainda não foi construído fica no design de cada mudança.
+
+## Serviços
+
+| Serviço | O que faz | Código | Testes |
+|---|---|---|---|
+| app | Aplicação única: páginas (Angular) e API (rotas do servidor Nitro) servidas pelo mesmo processo, com o banco SQLite em arquivo | `src/` (ainda não existe) | `*.spec.ts` ao lado do código; ponta a ponta em `e2e/` |
+
+## Contêineres
+
+```mermaid
+flowchart LR
+    U["Colaborador no navegador (rede da empresa)"] -- "HTTPS" --> P["Proxy reverso com TLS"]
+    P -- "HTTP" --> A["Contêiner app (AnalogJS: páginas + API)"]
+    A -- "leitura e escrita" --> D[("Arquivo SQLite no volume")]
+    A -- "SMTP" --> M["Servidor de e-mail da empresa"]
+    B["Rotina de backup"] -- "cópia consistente" --> D
+```
+
+## Convenções
+
+| Assunto | Convenção | Decisão |
+|---|---|---|
+| Aplicação | Um único projeto AnalogJS: páginas em Angular e API em rotas de servidor no mesmo processo | [ADR-0002](../adr/0002-analogjs-como-aplicacao-unica.md) |
+| Banco de dados | SQLite em um arquivo no volume do contêiner, modo WAL | [ADR-0001](../adr/0001-sqlite-como-banco-de-dados.md) |
+| Implantação | Uma imagem Docker rodando em um servidor da rede da empresa | [ADR-0003](../adr/0003-implantacao-em-docker-no-servidor-interno.md) |
+| Erros da API | Problem Details (RFC 9457), com `code` igual ao ID do ERR do PRD | Convenção, sem alternativa disputada |
+| Datas e horários | Horário local da empresa com fuso IANA explícito na configuração (`America/Sao_Paulo`) | Convenção, sem alternativa disputada |
+| Textos ao usuário | Português do Brasil; as mensagens vêm da seção Mensagens de cada PRD | Convenção |
+
+## Persistência
+
+**O que é:** todo o estado (pessoas, salas, reservas) fica em um único arquivo SQLite dentro de um volume Docker. Só o processo da aplicação abre o arquivo.
+
+**Como é feito:** modo WAL ligado, `busy_timeout` configurado, migrações de esquema versionadas no repositório e aplicadas na subida da aplicação. Regras de integridade (por exemplo, uma sala não pode ter duas reservas no mesmo horário) ficam no banco, como restrições, e não só no código.
+
+| Cuidado | O que pode dar errado | Como tratamos |
+|---|---|---|
+| Duas reservas ao mesmo tempo | Duas pessoas reservam a mesma sala e horário quase no mesmo instante e as duas recebem "reservado" | A verificação de conflito e a gravação acontecem na mesma transação; uma restrição no banco impede a sobreposição; quem perde recebe o erro do PRD de reservas |
+| Escrita bloqueada | SQLite aceita um escritor por vez; com muitas escritas simultâneas uma requisição pode falhar com "database is locked" | Modo WAL e `busy_timeout`; transações curtas. O volume esperado (uma empresa) fica muito abaixo do limite |
+| Backup inconsistente | Copiar o arquivo enquanto ele está sendo escrito (ou sem o arquivo `-wal`) gera uma cópia corrompida | Backup sempre por `VACUUM INTO` ou pela API de backup do SQLite, nunca por cópia simples do arquivo em uso |
+| Perda do volume | Recriar o contêiner sem o volume, ou perder o disco do servidor, apaga todas as reservas | Volume nomeado ou pasta montada fora do contêiner; backup diário copiado para fora da máquina; restauração testada |
+| Migração quebrada | Uma migração falha no meio e deixa o esquema pela metade | Cada migração roda em transação; backup antes de aplicar migrações na subida |
+
+## Datas e horários
+
+**O que é:** a grade de reservas é em horário local (segunda a sexta, de meia em meia hora, como na planilha atual).
+
+**Como é feito:** o fuso da empresa vem da configuração da aplicação (`America/Sao_Paulo`), nunca do relógio ou da variável `TZ` do contêiner. Uma reserva guarda a data local e os horários de início e fim; comparações e "agora" são sempre calculados nesse fuso.
+
+| Cuidado | O que pode dar errado | Como tratamos |
+|---|---|---|
+| Fuso do contêiner | Imagens Docker costumam rodar em UTC: "hoje" e "agora" saem com 3 horas de diferença e reservas aparecem no dia errado | Fuso explícito na configuração; testes com o relógio em UTC |
+| Mudança de horário de verão | Se o país voltar a ter horário de verão, horários guardados em UTC mudariam de posição na grade | Guardar data e horário local, convertendo para instantes só quando preciso (por exemplo, para o e-mail) |
+
+## Erros
+
+**O que é:** toda resposta de erro da API segue Problem Details (RFC 9457).
+
+**Como é feito:** `type`, `title`, `status`, `detail` e um campo `code` com o ID do ERR do PRD (no formato `ERR-<PREFIXO>-NNN`). A tela mostra o texto da seção Mensagens do PRD correspondente a esse `code`.
+
+| Cuidado | O que pode dar errado | Como tratamos |
+|---|---|---|
+| Erro sem ID | Um erro visível ao usuário sem ERR no PRD não é testado nem documentado | Todo `code` emitido existe em um PRD; o `pdd check` compara |
+| Vazamento de detalhes | Mensagens internas (SQL, stack trace) aparecem para o usuário | `detail` só com texto pensado para o usuário; o resto vai para o log |
+
+## Autenticação
+
+**O que é:** cada pessoa entra com o e-mail da empresa; as regras de conta e de entrada ficam nos PRDs de Conta e de entrada com e-mail.
+
+**Como é feito:** depois de entrar, a sessão é um cookie `HttpOnly`, `Secure` e `SameSite=Lax` com um identificador aleatório guardado no banco, para que a sessão possa ser encerrada no servidor. O mecanismo de entrada (link mágico ou senha) será decidido no PRD de entrada e registrado em uma ADR se houver alternativa real.
+
+| Cuidado | O que pode dar errado | Como tratamos |
+|---|---|---|
+| Rede interna sem TLS | Na rede da empresa, sem HTTPS, o cookie de sessão e os links de entrada trafegam em texto aberto | Proxy reverso com certificado interno na frente do contêiner; cookie `Secure` |
+| E-mails de fora da empresa | Alguém de fora cria conta e reserva salas | Só domínios configurados podem entrar (regra a definir no PRD de Conta) |
+| Sessão roubada ou esquecida | Um computador compartilhado fica conectado | Sessão com validade limitada e saída que encerra a sessão no servidor (prazos no PRD de Conta) |
+
+## E-mail
+
+**O que é:** a aplicação envia e-mails (avisos de reserva e, se o mecanismo de entrada usar, links de entrada) pelo servidor SMTP da empresa.
+
+**Como é feito:** envio depois que a gravação no banco foi confirmada, nunca dentro da transação.
+
+| Cuidado | O que pode dar errado | Como tratamos |
+|---|---|---|
+| SMTP fora do ar | Uma reserva falha porque o e-mail não saiu, ou o e-mail sai e a reserva não foi gravada | A reserva não depende do e-mail; o envio acontece depois da gravação e falhas ficam registradas para reenvio |
+| E-mail tratado como spam | Avisos não chegam | Remetente e domínio configurados com a equipe de TI da empresa |
+
+## Implantação e backup
+
+**O que é:** uma imagem Docker com a aplicação, executada em um servidor da rede da empresa.
+
+**Como é feito:** a imagem é construída a partir do repositório; o arquivo SQLite fica em um volume; a configuração (fuso, domínios permitidos, SMTP) vem de variáveis de ambiente; uma rotina diária gera o backup consistente e o copia para fora do servidor.
+
+| Cuidado | O que pode dar errado | Como tratamos |
+|---|---|---|
+| Servidor único | Se o servidor cair, ninguém reserva sala | Aceito para o porte do uso; reinício automático do contêiner (`restart: unless-stopped`) e restauração documentada |
+| Segredos na imagem | Senha do SMTP fica gravada na imagem ou no repositório | Segredos só em variáveis de ambiente ou arquivo fora do repositório |
+
+## Onde cada requisito é garantido
+
+Ainda não há PRDs aprovados.
+
+## Contratos
+
+Nenhum contrato ainda. Quando houver (por exemplo, a especificação da API), ficará em `contracts/`.
+
+## Operação
+
+| Métrica | Alerta | Ligado a |
+|---|---|---|
+| Idade do último backup | Mais de 26 horas | Cuidado "Perda do volume" |
+
+## Conformidade
+
+Veja o campo `conformance` das ADRs que listam o serviço.
+
+## Dívida conhecida
+
+Atalhos aceitos ficam no campo `debt` do frontmatter (item, prazo, ticket).

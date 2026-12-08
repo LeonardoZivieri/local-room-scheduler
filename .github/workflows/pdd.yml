@@ -1,0 +1,31 @@
+# PDD checks. Copied by /pdd:status (setup) into .github/workflows/pdd.yml.
+# Setup replaces main with the value in pdd.config.yaml.
+# Nothing is committed by CI: verification is computed from tests and evidence.
+name: pdd
+
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      # On pull requests this also catches regressions (an ID that lost its test), documents changed
+      # without a new version, and edited accepted ADRs. It runs mutation testing on changed files when
+      # checks.mutation.enabled is true: then add the steps that install your project's runtime and
+      # dependencies before this one.
+      - name: pdd check
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 .pdd/pdd.py check --base "origin/${{ github.base_ref }}"
+          else
+            python3 .pdd/pdd.py check
+          fi
