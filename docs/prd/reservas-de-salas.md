@@ -5,7 +5,7 @@ title: Reservas de salas
 description: "Grade semanal de segunda a sexta em faixas de meia hora onde o colaborador vê quem reservou cada sala, reserva sem conflito de horário, altera e cancela a própria reserva, com confirmação por e-mail."
 prefix: BOOK
 audience: colaborador
-version: 1.0.0
+version: 1.0.1
 status: approved
 owner: Product
 ---
@@ -35,7 +35,7 @@ Fica para outros PRDs:
 
 - quem é a pessoa, o nome mostrado na reserva, a sessão e a desativação de quem sai da empresa: [Conta](conta.md);
 - quais salas existem e o horário de funcionamento próprio de uma sala: [Salas](salas.md);
-- o horário de funcionamento da empresa e os feriados, definidos pelo administrador: PRD Calendário de funcionamento (a escrever);
+- o horário de funcionamento da empresa e os feriados, definidos pelo administrador: [Calendário de funcionamento](calendario-de-funcionamento.md);
 - ver todas as reservas, alterar e cancelar as de outras pessoas, o que fazer com reservas de salas ou pessoas desativadas e o registro de quem mudou o quê: [Gestão de reservas pelo administrador](gestao-de-reservas-pelo-administrador.md);
 - o que funciona no celular: [Acessar o sistema](acessar-o-sistema.md).
 
@@ -44,7 +44,7 @@ Efeitos que outros PRDs decidem: uma reserva do colaborador pode ser alterada ou
 Termos usados aqui:
 
 - **Fuso da empresa:** o relógio usado para "hoje" e "agora" (horário de Brasília).
-- **Horário de funcionamento:** o intervalo do dia em que uma sala aceita reservas: o horário próprio da sala, quando definido em [Salas](salas.md), ou o da empresa, definido no PRD Calendário de funcionamento.
+- **Horário de funcionamento:** o intervalo do dia em que uma sala aceita reservas: o horário próprio da sala, quando definido em [Salas](salas.md), ou o da empresa, definido em [Calendário de funcionamento](calendario-de-funcionamento.md).
 - **Faixa:** um intervalo de 30 minutos que começa em hora cheia ou meia hora (10:00–10:30, 10:30–11:00).
 - **Semana:** de segunda a domingo, mostrada só de segunda a sexta. **Semana atual:** a que contém hoje; no sábado e no domingo, a seguinte.
 
