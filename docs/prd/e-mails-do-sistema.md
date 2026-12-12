@@ -5,7 +5,7 @@ title: E-mails do sistema
 description: "Como todo e-mail do sistema chega às pessoas e como ele é: remetente, aparência padrão, prazo de entrega, o que acontece quando o envio falha e o que um e-mail nunca pode conter."
 prefix: MAIL
 audience: colaborador
-version: 0.1.2
+version: 0.1.3
 status: draft
 owner: Product
 ---
@@ -30,7 +30,7 @@ Quem recebe é o colaborador, na caixa de e-mail da empresa, no computador ou no
 
 Cada PRD que envia e-mails lista quais envia e cita este PRD: [Entrar com e-mail da empresa](entrar-com-e-mail-da-empresa.md), [Reservas de salas](reservas-de-salas.md), [Calendário de funcionamento](calendario-de-funcionamento.md) e [Gestão de reservas pelo administrador](gestao-de-reservas-pelo-administrador.md).
 
-Quem não recebe e-mail nenhum: a pessoa com conta desativada ([Conta](conta.md), REQ-ACC-016). A Conta não envia e-mails.
+Quem não recebe e-mail nenhum: a pessoa com conta desativada, inclusive porque o domínio deixou de ser da empresa, exceto os e-mails que a forma de entrar enviar ([Conta](conta.md), REQ-ACC-016 e 020). A Conta não envia e-mails.
 
 Novas tentativas de envio, como a mensagem é montada e os erros do servidor de e-mail são técnicos: ficam no documento de sistema [Plataforma](../system/plataforma.md), seção "E-mail", e não neste PRD.
 
