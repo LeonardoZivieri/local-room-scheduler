@@ -3,7 +3,7 @@ id: SYS-PLATFORM
 type: system-doc
 title: Plataforma
 description: Como o sistema de agendamento de salas é montado e implantado, e as convenções que toda parte dele segue (dados, horários, erros, autenticação, e-mail, backup).
-version: 1.0.0
+version: 1.1.0
 status: approved
 owner: Tech lead
 serves: []
@@ -86,8 +86,11 @@ flowchart LR
 | Cuidado | O que pode dar errado | Como tratamos |
 |---|---|---|
 | Rede interna sem TLS | Na rede da empresa, sem HTTPS, o cookie de sessão e os links de entrada trafegam em texto aberto | Proxy reverso com certificado interno na frente do contêiner; cookie `Secure` |
-| E-mails de fora da empresa | Alguém de fora cria conta e reserva salas | Só domínios configurados podem entrar (regra a definir no PRD de Conta) |
-| Sessão roubada ou esquecida | Um computador compartilhado fica conectado | Sessão com validade limitada e saída que encerra a sessão no servidor (prazos no PRD de Conta) |
+| E-mails de fora da empresa | Alguém de fora cria conta e reserva salas | Só domínios configurados podem entrar; maiúsculas não diferenciam e "+" é recusado (REQ-ACC-001, 003) |
+| Configuração de domínios e administradores da instalação | Uma lista vazia ou um e-mail fora dos domínios deixa o sistema sem administrador | Os domínios e a lista de administradores da instalação vêm da configuração do contêiner e passam a valer quando ele reinicia; o contêiner não sobe com lista vazia ou com e-mail fora dos domínios ou com "+". A cada início, contas da lista viram administradoras e ativas, e contas que saíram da lista viram colaboradoras, por isso a conta guarda se veio da lista (REQ-ACC-010) |
+| Ficar sem administrador | Todos os administradores da instalação perdem o domínio ou saem da empresa | Quem mantém o sistema coloca um e-mail válido na lista e reinicia o contêiner (REQ-ACC-010, 020) |
+| Sessão roubada ou esquecida | Um computador compartilhado fica conectado | Sessão com validade de 30 dias desde o último uso, renovada só por ações da pessoa, e saída que encerra a sessão no servidor (REQ-ACC-012, 014) |
+| Pessoa desativada ainda conectada | Quem saiu da empresa continua usando uma sessão aberta | Desativar apaga no servidor todas as sessões da pessoa; toda requisição confere a situação e o papel atuais da conta, não os do momento da entrada (REQ-ACC-009, 016) |
 
 ## E-mail
 
@@ -104,7 +107,7 @@ flowchart LR
 
 **O que é:** uma imagem Docker com a aplicação, executada em um servidor da rede da empresa.
 
-**Como é feito:** a imagem é construída a partir do repositório; o arquivo SQLite fica em um volume; a configuração (fuso, domínios permitidos, SMTP) vem de variáveis de ambiente; uma rotina diária gera o backup consistente e o copia para fora do servidor.
+**Como é feito:** a imagem é construída a partir do repositório; o arquivo SQLite fica em um volume; a configuração (fuso, domínios permitidos, administradores da instalação, SMTP) vem de variáveis de ambiente; uma rotina diária gera o backup consistente e o copia para fora do servidor.
 
 | Cuidado | O que pode dar errado | Como tratamos |
 |---|---|---|
