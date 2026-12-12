@@ -5,7 +5,7 @@ title: Gestão de reservas pelo administrador
 description: "Como o administrador vê e filtra todas as reservas, inclusive por pessoa, encontra as reservas de salas ou pessoas desativadas e as que ficaram fora do calendário, e as cancela."
 prefix: BKADM
 audience: administrador
-version: 0.1.2
+version: 0.1.3
 status: draft
 owner: Product
 ---
@@ -38,6 +38,7 @@ Já decidido em outros PRDs:
 - desativar uma pessoa não cancela as reservas dela: elas ficam na grade com o nome dela, sem aviso, até o administrador decidir aqui (REQ-ACC-017);
 - uma pessoa desativada não recebe nenhum e-mail do sistema, inclusive sobre as reservas dela (REQ-ACC-016);
 - para excluir uma pessoa, o administrador antes cancela aqui as reservas futuras dela (REQ-ACC-015); as reservas de uma pessoa excluída continuam com o nome que ela tinha (REQ-ACC-019).
+- [Pessoas](pessoas.md) mostra quantas reservas por acontecer cada pessoa tem e abre esta tela já filtrada pela pessoa, pela opção "Ver reservas", inclusive para pessoas desativadas (REQ-PPL-005); o filtro precisa aceitar a pessoa que vem de lá.
 
 ## Perguntas em aberto
 
