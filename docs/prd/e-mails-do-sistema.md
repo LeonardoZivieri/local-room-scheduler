@@ -5,7 +5,7 @@ title: E-mails do sistema
 description: "Como todo e-mail do sistema chega às pessoas e como ele é: remetente, aparência padrão, prazo de entrega, o que acontece quando o envio falha e o que um e-mail nunca pode conter."
 prefix: MAIL
 audience: colaborador
-version: 0.1.0
+version: 0.1.1
 status: draft
 owner: Product
 ---
@@ -28,7 +28,7 @@ Quem recebe é o colaborador, na caixa de e-mail da empresa, no computador ou no
 - o que acontece quando o envio falha, por exemplo o administrador vê os envios que falharam;
 - o que um e-mail nunca pode conter.
 
-Cada PRD que envia e-mails lista quais envia e cita este PRD: [Entrar com e-mail da empresa](entrar-com-e-mail-da-empresa.md), [Reservas de salas](reservas-de-salas.md) e [Gestão de reservas pelo administrador](gestao-de-reservas-pelo-administrador.md).
+Cada PRD que envia e-mails lista quais envia e cita este PRD: [Entrar com e-mail da empresa](entrar-com-e-mail-da-empresa.md), [Reservas de salas](reservas-de-salas.md), [Calendário de funcionamento](calendario-de-funcionamento.md) e [Gestão de reservas pelo administrador](gestao-de-reservas-pelo-administrador.md).
 
 Novas tentativas de envio, como a mensagem é montada e os erros do servidor de e-mail são técnicos: ficam no documento de sistema [Plataforma](../system/plataforma.md), seção "E-mail", e não neste PRD.
 
