@@ -3,7 +3,7 @@ id: SYS-PLATFORM
 type: system-doc
 title: Plataforma
 description: Como o sistema de agendamento de salas é montado e implantado, e as convenções que toda parte dele segue (dados, horários, erros, autenticação, e-mail, backup).
-version: 1.1.0
+version: 1.2.0
 status: approved
 owner: Tech lead
 serves: []
@@ -87,8 +87,8 @@ flowchart LR
 |---|---|---|
 | Rede interna sem TLS | Na rede da empresa, sem HTTPS, o cookie de sessão e os links de entrada trafegam em texto aberto | Proxy reverso com certificado interno na frente do contêiner; cookie `Secure` |
 | E-mails de fora da empresa | Alguém de fora cria conta e reserva salas | Só domínios configurados podem entrar; maiúsculas não diferenciam e "+" é recusado (REQ-ACC-001, 003) |
-| Configuração de domínios e administradores da instalação | Uma lista vazia ou um e-mail fora dos domínios deixa o sistema sem administrador | Os domínios e a lista de administradores da instalação vêm da configuração do contêiner e passam a valer quando ele reinicia; o contêiner não sobe com lista vazia ou com e-mail fora dos domínios ou com "+". A cada início, contas da lista viram administradoras e ativas, e contas que saíram da lista viram colaboradoras, por isso a conta guarda se veio da lista (REQ-ACC-010) |
-| Ficar sem administrador | Todos os administradores da instalação perdem o domínio ou saem da empresa | Quem mantém o sistema coloca um e-mail válido na lista e reinicia o contêiner (REQ-ACC-010, 020) |
+| Configuração de domínios e administradores da instalação | Uma lista vazia ou um e-mail fora dos domínios deixa o sistema sem administrador | Os domínios e a lista de administradores da instalação vêm da configuração do contêiner e passam a valer quando ele reinicia; o contêiner não sobe com lista vazia ou com e-mail fora dos domínios ou com "+". O papel não é guardado na conta: toda requisição o calcula da lista em vigor, e não há tela nem rota que promova ou rebaixe. A cada início, contas desativadas cujo e-mail está na lista voltam a ser ativas, e contas de domínios que saíram da configuração ficam desativadas, com as sessões apagadas (REQ-ACC-008, 010, 020) |
+| Ficar sem administrador | Todos os administradores da lista perdem o domínio ou saem da empresa | Quem mantém o sistema coloca um e-mail válido na lista e reinicia o contêiner (REQ-ACC-010, 020) |
 | Sessão roubada ou esquecida | Um computador compartilhado fica conectado | Sessão com validade de 30 dias desde o último uso, renovada só por ações da pessoa, e saída que encerra a sessão no servidor (REQ-ACC-012, 014) |
 | Pessoa desativada ainda conectada | Quem saiu da empresa continua usando uma sessão aberta | Desativar apaga no servidor todas as sessões da pessoa; toda requisição confere a situação e o papel atuais da conta, não os do momento da entrada (REQ-ACC-009, 016) |
 
