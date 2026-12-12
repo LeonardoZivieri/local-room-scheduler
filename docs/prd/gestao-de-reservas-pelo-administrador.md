@@ -5,7 +5,7 @@ title: Gestão de reservas pelo administrador
 description: "Como o administrador vê e filtra todas as reservas, inclusive por pessoa, encontra as reservas de salas ou pessoas desativadas e as que ficaram fora do calendário, e as cancela."
 prefix: BKADM
 audience: administrador
-version: 0.1.1
+version: 0.1.2
 status: draft
 owner: Product
 ---
@@ -26,7 +26,7 @@ Quem age e decide é o administrador, no navegador do computador. Este PRD cobre
 - listar as reservas inconsistentes: de uma sala desativada, de uma pessoa desativada ou fora do calendário (feriado ou horário de funcionamento, conforme [Calendário de funcionamento](calendario-de-funcionamento.md));
 - cancelar essas reservas.
 
-É separado de [Reservas de salas](reservas-de-salas.md) porque o público é outro. Desativar uma sala fica em [Salas](salas.md); desativar uma pessoa fica em [Conta](conta.md). Os e-mails enviados seguem [E-mails do sistema](e-mails-do-sistema.md).
+É separado de [Reservas de salas](reservas-de-salas.md) porque o público é outro. Desativar uma sala fica em [Salas](salas.md); desativar uma pessoa fica em [Pessoas](pessoas.md), e o que muda para ela em [Conta](conta.md). Os e-mails enviados seguem [E-mails do sistema](e-mails-do-sistema.md).
 
 Efeito no colaborador: uma reserva sua pode ser cancelada pelo administrador.
 
@@ -34,11 +34,13 @@ Já decidido em outros PRDs:
 
 - desativar uma sala não cancela as reservas dela nem avisa quem reservou: elas ficam na grade com aviso até o administrador decidir aqui ([Salas](salas.md), REQ-ROOM-009);
 - para excluir uma sala, o administrador antes cancela aqui as reservas futuras dela (REQ-ROOM-012); as reservas de uma sala excluída continuam guardadas com o nome dela (REQ-ROOM-013);
-- reservas fora do calendário não são canceladas automaticamente (REQ-CAL-010).
+- reservas fora do calendário não são canceladas automaticamente (REQ-CAL-010);
+- desativar uma pessoa não cancela as reservas dela: elas ficam na grade com o nome dela, sem aviso, até o administrador decidir aqui (REQ-ACC-017);
+- uma pessoa desativada não recebe nenhum e-mail do sistema, inclusive sobre as reservas dela (REQ-ACC-016);
+- para excluir uma pessoa, o administrador antes cancela aqui as reservas futuras dela (REQ-ACC-015); as reservas de uma pessoa excluída continuam com o nome que ela tinha (REQ-ACC-019).
 
 ## Perguntas em aberto
 
 - O administrador pode cancelar qualquer reserva, ou só as inconsistentes?
-- Ao desativar uma pessoa, as reservas futuras dela são canceladas na hora, ou ficam na lista de inconsistentes até o administrador decidir? (Para salas, já decidido: ficam.)
 - O colaborador recebe e-mail quando o administrador cancela uma reserva sua?
-- O que acontece com as reservas passadas de uma sala ou pessoa desativada ou de uma sala excluída: o administrador as vê como histórico?
+- O que acontece com as reservas passadas de uma sala ou pessoa desativada ou de uma sala ou pessoa excluída: o administrador as vê como histórico?
