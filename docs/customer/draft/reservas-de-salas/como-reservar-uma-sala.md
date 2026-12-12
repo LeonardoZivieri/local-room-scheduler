@@ -15,10 +15,13 @@ Ao entrar, você vê a grade da semana atual (no sábado e no domingo, a da sema
 <!-- pdd: REQ-BOOK-001 -->
 <!-- pdd: REQ-BOOK-004 -->
 
+Para saber como é uma sala, clique no nome dela na grade: você vê a descrição e as características cadastradas pelo administrador, como quantas pessoas cabem ou se tem TV.
+<!-- pdd: REQ-BOOK-027 -->
+
 Só quem entrou no sistema vê a grade.
 <!-- pdd: REQ-BOOK-023 -->
 
-As salas funcionam no horário da empresa, hoje das 08:00 às 18:00: a primeira faixa começa às 08:00 e a última vai das 17:30 às 18:00. Uma sala pode ter um horário próprio, diferente do da empresa. Faixas fora do horário da sala não aparecem para reserva.
+Todas as salas funcionam no horário da empresa, hoje das 08:00 às 18:00: a primeira faixa começa às 08:00 e a última vai das 17:30 às 18:00. Faixas fora desse horário não aparecem para reserva.
 <!-- pdd: REQ-BOOK-002 -->
 
 Nos feriados cadastrados pelo administrador, o dia aparece na grade com o nome do feriado e não aceita reservas.
@@ -32,7 +35,7 @@ Se outra pessoa reservar uma sala enquanto você está com a grade aberta, a res
 ## Reservar uma sala
 
 1. Escolha a sala e o dia.
-2. Selecione o horário de início e o de fim. A reserva pode ter qualquer duração em múltiplos de meia hora, dentro do mesmo dia e do horário da sala: de 30 minutos até o dia inteiro.
+2. Selecione o horário de início e o de fim. A reserva pode ter qualquer duração em múltiplos de meia hora, dentro do mesmo dia e do horário de funcionamento: de 30 minutos até o dia inteiro.
 3. Se quiser, escreva o assunto da reunião, com até 100 caracteres. Todos que olham a grade veem o assunto. Se você deixar em branco, a grade mostra só o seu nome.
 4. Confirme.
 <!-- pdd: REQ-BOOK-006 -->
@@ -52,7 +55,7 @@ Você pode reservar a faixa que está acontecendo agora, desde que ela ainda nã
 
 ## Alterar a sua reserva
 
-Clique na sua reserva na grade e escolha **Alterar**. Antes da reunião começar, você pode mudar o dia, a sala, o horário de início e fim e o assunto. As mesmas regras de uma reserva nova valem para o novo horário: ele precisa estar livre, dentro do horário da sala, até o fim do mês seguinte e não pode ter terminado.
+Clique na sua reserva na grade e escolha **Alterar**. Antes da reunião começar, você pode mudar o dia, a sala, o horário de início e fim e o assunto. As mesmas regras de uma reserva nova valem para o novo horário: ele precisa estar livre, dentro do horário de funcionamento, até o fim do mês seguinte e não pode ter terminado.
 
 Com a reunião em andamento, você pode mudar só o fim e o assunto: estender o fim, se as faixas seguintes estiverem livres, ou encurtá-lo até o fim da faixa atual.
 <!-- pdd: REQ-BOOK-013 -->
@@ -83,7 +86,7 @@ Só você e o administrador podem alterar ou cancelar a sua reserva. Outras pess
 
 ## Quando a sala, o dia ou o horário deixam de valer
 
-Se o administrador desativar a sala, cadastrar o dia como feriado ou reduzir o horário de funcionamento depois que você reservou, a sua reserva continua na grade, com o aviso "Sala desativada", "Feriado: {nome do feriado}" ou "Fora do horário de funcionamento". Você pode cancelá-la, mas não alterá-la: para mudar, cancele e faça uma reserva nova em outra sala ou horário.
+Se o administrador desativar a sala, cadastrar o dia como feriado ou mudar o horário de funcionamento depois que você reservou, a sua reserva continua na grade, com o aviso "Sala desativada", "Feriado: {nome do feriado}" ou "Fora do horário de funcionamento" (ou mais de um, quando vários valem). Você pode cancelá-la, mas não alterá-la: para mudar, cancele e faça uma reserva nova em outra sala ou horário.
 <!-- pdd: REQ-BOOK-025 -->
 
 ## Quando algo não dá certo
@@ -95,7 +98,7 @@ Se o administrador desativar a sala, cadastrar o dia como feriado ou reduzir o h
 | "Reservas só podem ser feitas até {último dia do mês seguinte}." | A data está além do mês seguinte ao atual (por exemplo, a grade ficou aberta na virada do mês) | Reserve essa data a partir do primeiro dia do mês seguinte |
 | "{data} é feriado: {nome do feriado}." | O administrador cadastrou o dia como feriado depois que você abriu a grade | Escolha outro dia. Se a reserva já existia, você pode cancelá-la |
 | "Essa sala não está mais disponível." | O administrador desativou a sala depois que você abriu a grade | Escolha outra sala. Se a reserva já existia, você pode cancelá-la |
-| "Esse horário está fora do funcionamento da sala." | O horário de funcionamento mudou depois que você abriu a grade | Escolha um horário dentro do funcionamento. Se a reserva já existia, você pode cancelá-la |
+| "Esse horário está fora do horário de funcionamento." | O horário de funcionamento mudou depois que você abriu a grade | Escolha um horário dentro do funcionamento. Se a reserva já existia, você pode cancelá-la |
 | "Você só pode alterar ou cancelar as suas reservas." | A reserva é de outra pessoa | Peça a quem reservou ou ao administrador |
 | "Essa reserva não existe mais." | A reserva que você tentou alterar ou cancelar já foi cancelada (por você em outra aba ou pelo administrador) | Nada a fazer: a grade é atualizada |
 | "Essa reserva já terminou." | A reserva terminou depois que você abriu a grade | Nada a fazer |

@@ -2,10 +2,10 @@
 id: PRD-BOOK
 type: prd
 title: Reservas de salas
-description: "Grade semanal de segunda a sexta em faixas de meia hora onde o colaborador vê quem reservou cada sala, reserva sem conflito de horário, altera e cancela a própria reserva, com confirmação por e-mail."
+description: "Grade semanal de segunda a sexta em faixas de meia hora onde o colaborador vê quem reservou cada sala e os detalhes de cada sala, reserva sem conflito de horário, altera e cancela a própria reserva, com confirmação por e-mail."
 prefix: BOOK
 audience: colaborador
-version: 1.0.1
+version: 1.1.0
 status: approved
 owner: Product
 ---
@@ -26,6 +26,7 @@ Quem age e decide é o colaborador, no navegador do computador ou do celular. Es
 
 - a grade semanal, de segunda a sexta em faixas de meia hora, como na planilha;
 - ver quem reservou cada sala e horário, e o assunto da reunião quando houver;
+- ver a descrição e as características de uma sala;
 - reservar uma sala ativa em um horário livre, e o que acontece quando o horário já está ocupado;
 - alterar e cancelar a própria reserva, inclusive durante a reunião.
 
@@ -34,17 +35,17 @@ E-mails que este PRD envia, seguindo [E-mails do sistema](e-mails-do-sistema.md)
 Fica para outros PRDs:
 
 - quem é a pessoa, o nome mostrado na reserva, a sessão e a desativação de quem sai da empresa: [Conta](conta.md);
-- quais salas existem e o horário de funcionamento próprio de uma sala: [Salas](salas.md);
+- quais salas existem, com sua descrição e suas características: [Salas](salas.md);
 - o horário de funcionamento da empresa e os feriados, definidos pelo administrador: [Calendário de funcionamento](calendario-de-funcionamento.md);
 - ver todas as reservas, alterar e cancelar as de outras pessoas, o que fazer com reservas de salas ou pessoas desativadas e o registro de quem mudou o quê: [Gestão de reservas pelo administrador](gestao-de-reservas-pelo-administrador.md);
 - o que funciona no celular: [Acessar o sistema](acessar-o-sistema.md).
 
-Efeitos que outros PRDs decidem: uma reserva do colaborador pode ser alterada ou cancelada pelo administrador. Uma reserva pode ficar em uma sala desativada, em um dia que passou a ser feriado ou fora de um horário de funcionamento reduzido depois que foi feita; o que o colaborador vê nesse caso está em REQ-BOOK-025.
+Efeitos que outros PRDs decidem: uma reserva do colaborador pode ser alterada ou cancelada pelo administrador. Uma reserva pode ficar em uma sala desativada, em um dia que passou a ser feriado ou fora do horário de funcionamento depois que ele mudou; o que o colaborador vê nesse caso está em REQ-BOOK-025.
 
 Termos usados aqui:
 
 - **Fuso da empresa:** o relógio usado para "hoje" e "agora" (horário de Brasília).
-- **Horário de funcionamento:** o intervalo do dia em que uma sala aceita reservas: o horário próprio da sala, quando definido em [Salas](salas.md), ou o da empresa, definido em [Calendário de funcionamento](calendario-de-funcionamento.md).
+- **Horário de funcionamento:** o intervalo do dia em que as salas aceitam reservas: o horário da empresa, o mesmo para todas as salas, definido em [Calendário de funcionamento](calendario-de-funcionamento.md).
 - **Faixa:** um intervalo de 30 minutos que começa em hora cheia ou meia hora (10:00–10:30, 10:30–11:00).
 - **Semana:** de segunda a domingo, mostrada só de segunda a sexta. **Semana atual:** a que contém hoje; no sábado e no domingo, a seguinte.
 
@@ -76,12 +77,12 @@ stateDiagram-v2
 
 | ID | Requisito | Fonte | Verificação |
 |---|---|---|---|
-| REQ-BOOK-001 | Ao abrir, a grade mostra a semana atual, de segunda a sexta, dividida em faixas, para cada sala ativa. Sábado e domingo não aparecem. Uma sala desativada só aparece quando tem reservas na semana (REQ-BOOK-025). | Dono do produto, 2026-12-08 | automated |
-| REQ-BOOK-002 | Cada sala mostra as faixas dentro do seu horário de funcionamento. Com o horário da empresa de hoje, 08:00 às 18:00, a primeira faixa é 08:00–08:30 e a última 17:30–18:00. Faixas fora do horário de funcionamento só aparecem quando têm reserva (REQ-BOOK-025). | Dono do produto, 2026-12-08 e 2026-12-10 | automated |
+| REQ-BOOK-001 | Ao abrir, a grade mostra a semana atual, de segunda a sexta, dividida em faixas, para cada sala ativa. Sábado e domingo não aparecem. Uma sala desativada só aparece quando tem reservas na semana (REQ-BOOK-025); uma sala excluída em [Salas](salas.md) não aparece, nem com as reservas que teve. Todas as salas que aparecem ficam em ordem alfabética do nome (sem diferenciar maiúsculas nem acentos). Quando nenhuma sala aparece na semana, a grade mostra a mensagem "Nenhuma sala disponível." | Dono do produto, 2026-12-08 e 2026-12-11 | automated |
+| REQ-BOOK-002 | Cada sala mostra as faixas dentro do horário de funcionamento. Com o horário da empresa de hoje, 08:00 às 18:00, a primeira faixa é 08:00–08:30 e a última 17:30–18:00. Faixas fora do horário de funcionamento só aparecem quando têm reserva (REQ-BOOK-025). | Dono do produto, 2026-12-08 e 2026-12-10 | automated |
 | REQ-BOOK-003 | Um dia cadastrado como feriado aparece na grade com o nome do feriado, e nenhuma sala aceita reserva nesse dia. Reservas feitas antes do cadastro do feriado continuam aparecendo (REQ-BOOK-025). | Dono do produto, 2026-12-10 | automated |
 | REQ-BOOK-004 | Cada faixa reservada mostra, para qualquer colaborador, o nome de quem reservou e, quando houver, o assunto da reunião. Sem assunto, mostra só o nome. | Dono do produto, 2026-12-10 | automated |
 | REQ-BOOK-005 | O colaborador navega entre as semanas, da semana atual até a semana que contém o último dia do mês seguinte ao atual. Semanas anteriores à atual não são mostradas. Dias e faixas que já passaram aparecem com suas reservas, mas não aceitam reserva. Na última semana, os dias depois do último dia reservável aparecem vazios e não aceitam reserva. | Dono do produto, 2026-12-08 | automated |
-| REQ-BOOK-006 | O colaborador reserva uma sala ativa escolhendo o dia, o início e o fim. Início e fim são limites de faixa, no mesmo dia e dentro do horário de funcionamento da sala. A duração vai de 30 minutos até o horário de funcionamento inteiro do dia, sem máximo. | Dono do produto, 2026-12-08 | automated |
+| REQ-BOOK-006 | O colaborador reserva uma sala ativa escolhendo o dia, o início e o fim. Início e fim são limites de faixa, no mesmo dia e dentro do horário de funcionamento. A duração vai de 30 minutos até o horário de funcionamento inteiro do dia, sem máximo. | Dono do produto, 2026-12-08 | automated |
 | REQ-BOOK-007 | A reserva fica sempre no nome de quem a fez. A tela não oferece como indicar outra pessoa, e uma indicação de outra pessoa feita fora da tela é ignorada: a reserva fica no nome de quem a fez. | Problema (planilha permite escrever qualquer nome) | automated |
 | REQ-BOOK-008 | A reserva tem um assunto opcional, de até 100 caracteres (sem contar espaços no começo e no fim, que são removidos), visível a todos na grade. | Dono do produto, 2026-12-10 | automated |
 | REQ-BOOK-009 | Uma reserva só é aceita se todas as faixas do horário escolhido estiverem livres naquela sala. Quando duas tentativas de reservar faixas que se sobrepõem chegam ao mesmo tempo, só uma é aceita e a outra recebe ERR-BOOK-001. | Dono do produto, 2026-12-08 | automated |
@@ -100,8 +101,9 @@ stateDiagram-v2
 | REQ-BOOK-022 | Na rede da empresa, a grade de uma semana aparece completa em até 2 segundos, e reservar, alterar e cancelar mostram o resultado em até 2 segundos, contados do clique até o resultado na tela, em 95% das vezes em cada mês. | Dono do produto, 2026-12-10 | metric |
 | REQ-BOOK-023 | Só quem entrou no sistema vê a grade, os nomes e os assuntos das reservas. Quem não entrou é levado à entrada. | Critério de abuso (curioso de fora) | automated |
 | REQ-BOOK-024 | Uma pessoa desativada perde o acesso: não vê a grade, não reserva, não altera e não cancela. Qualquer tentativa a leva à entrada, como em REQ-BOOK-023 (como a desativação acontece está em [Conta](conta.md)). | Critério de abuso (ex-colaborador) | automated |
-| REQ-BOOK-025 | Uma reserva que ficou em uma sala desativada, em um dia que passou a ser feriado ou fora do horário de funcionamento reduzido continua aparecendo para todos na grade, com o aviso "Sala desativada", "Feriado: {nome do feriado}" ou "Fora do horário de funcionamento". O aviso vale para a reserva inteira, mesmo quando só parte dela ficou fora do horário. Quem reservou pode cancelá-la (REQ-BOOK-014 e 015), mas não alterá-la: a opção de alterar não aparece, e a tentativa feita fora da tela recebe ERR-BOOK-005, 004 ou 006, conforme o motivo. Faixas livres nessas condições não aceitam reserva. | Dono do produto, 2026-12-10 | automated |
+| REQ-BOOK-025 | Uma reserva que ficou em uma sala desativada, em um dia que passou a ser feriado ou fora do horário de funcionamento depois que ele mudou continua aparecendo para todos na grade, com o aviso "Sala desativada", "Feriado: {nome do feriado}" ou "Fora do horário de funcionamento". Quando mais de um motivo vale, aparecem todos os avisos, nesta ordem: sala, feriado, horário. O aviso vale para a reserva inteira, mesmo quando só parte dela ficou fora do horário. Quem reservou pode cancelá-la (REQ-BOOK-014 e 015), mas não alterá-la: a opção de alterar não aparece, e a tentativa feita fora da tela recebe o erro do primeiro motivo, na mesma ordem: ERR-BOOK-005, 004 ou 006. Faixas livres nessas condições não aceitam reserva. | Dono do produto, 2026-12-10 | automated |
 | REQ-BOOK-026 | A mesma pessoa pode ter reservas no mesmo horário em salas diferentes. | Dono do produto, 2026-12-10 | automated |
+| REQ-BOOK-027 | Ao clicar no nome de uma sala na grade, o colaborador vê o nome, a descrição e as características da sala, cada uma como "{nome}: {valor}" e na ordem definida em [Salas](salas.md), e volta à grade, na mesma semana, ao fechar. O que não foi preenchido não aparece; sem descrição e sem características, mostra a mensagem "Sem detalhes cadastrados." Vale para toda sala que aparece na grade. | Dono do produto, 2026-12-11 | automated |
 
 ## Erros
 
@@ -131,6 +133,8 @@ Formatos: {data} como 14/12/2026; {dia da semana} por extenso, como "segunda-fei
 
 | Quando | Mensagem |
 |---|---|
+| Grade sem salas (REQ-BOOK-001) | "Nenhuma sala disponível." |
+| Sala sem descrição nem características (REQ-BOOK-027) | "Sem detalhes cadastrados." |
 | Reserva confirmada (REQ-BOOK-012) | "Reserva confirmada: {sala}, {dia da semana}, {data}, das {início} às {fim}." |
 | Reserva alterada (REQ-BOOK-013) | "Reserva alterada: {sala}, {dia da semana}, {data}, das {início} às {fim}." |
 | Pedido de confirmação do cancelamento (REQ-BOOK-014) | "Cancelar a reserva de {sala} em {data}, das {início} às {fim}?" |
@@ -142,7 +146,7 @@ Formatos: {data} como 14/12/2026; {dia da semana} por extenso, como "segunda-fei
 | Erro ERR-BOOK-003 | "Reservas só podem ser feitas até {último dia reservável, no formato de {data}}." |
 | Erro ERR-BOOK-004 | "{data} é feriado: {nome do feriado}." |
 | Erro ERR-BOOK-005 | "Essa sala não está mais disponível." |
-| Erro ERR-BOOK-006 | "Esse horário está fora do funcionamento da sala." |
+| Erro ERR-BOOK-006 | "Esse horário está fora do horário de funcionamento." |
 | Erro ERR-BOOK-007 | "Você só pode alterar ou cancelar as suas reservas." |
 | Erro ERR-BOOK-008 | "Essa reserva não existe mais." |
 | Erro ERR-BOOK-009 | "Essa reserva já terminou." |
