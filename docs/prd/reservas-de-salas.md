@@ -5,7 +5,7 @@ title: Reservas de salas
 description: "Grade semanal de segunda a sexta em faixas de meia hora onde o colaborador vê quem reservou cada sala e os detalhes de cada sala, reserva sem conflito de horário, altera e cancela a própria reserva, com confirmação por e-mail."
 prefix: BOOK
 audience: colaborador
-version: 1.2.0
+version: 1.2.1
 status: approved
 owner: Product
 ---
@@ -30,7 +30,7 @@ Quem age e decide é o colaborador, no navegador do computador ou do celular. Es
 - reservar uma sala ativa em um horário livre, e o que acontece quando o horário já está ocupado;
 - alterar e cancelar a própria reserva, inclusive durante a reunião.
 
-E-mails que este PRD envia, seguindo [E-mails do sistema](e-mails-do-sistema.md): confirmação de reserva, de alteração e de cancelamento.
+E-mails que este PRD envia, seguindo [E-mails do sistema](e-mails-do-sistema.md): confirmação de reserva, de alteração e de cancelamento. A pessoa pode desligar cada uma em "Minha conta" (REQ-MAIL-010).
 
 Fica para outros PRDs:
 
