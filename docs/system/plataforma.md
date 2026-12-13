@@ -3,7 +3,7 @@ id: SYS-PLATFORM
 type: system-doc
 title: Plataforma
 description: Como o sistema de agendamento de salas é montado e implantado, e as convenções que toda parte dele segue (dados, horários, erros, autenticação, e-mail, backup).
-version: 1.2.0
+version: 1.3.0
 status: approved
 owner: Tech lead
 serves: []
@@ -100,14 +100,16 @@ flowchart LR
 
 | Cuidado | O que pode dar errado | Como tratamos |
 |---|---|---|
-| SMTP fora do ar | Uma reserva falha porque o e-mail não saiu, ou o e-mail sai e a reserva não foi gravada | A reserva não depende do e-mail; o envio acontece depois da gravação e falhas ficam registradas para reenvio |
+| SMTP fora do ar | Uma reserva falha porque o e-mail não saiu, ou o e-mail sai e a reserva não foi gravada | A reserva não depende do e-mail; o envio acontece depois da gravação; novas tentativas por até 1 hora depois da ação, e então o envio fica registrado como falho para o administrador (REQ-MAIL-007) |
 | E-mail tratado como spam | Avisos não chegam | Remetente e domínio configurados com a equipe de TI da empresa |
+| E-mail quebrado em algum programa | O layout se desfaz no celular ou em um programa de e-mail antigo, ou fica ilegível sem formatação (REQ-MAIL-005) | Corpo montado com MJML, que gera HTML compatível com os programas de e-mail, sempre com uma versão em texto simples |
+| E-mails fora de ordem | Uma confirmação de reserva chega depois do cancelamento da mesma reserva (REQ-MAIL-008) | Fila por pessoa para os e-mails sobre reservas, em ordem de gravação da ação: um e-mail só sai depois dos mais antigos da mesma pessoa; os e-mails da forma de entrar ficam fora da fila e nunca vão para a lista de falhas, porque podem dar acesso à conta (REQ-MAIL-015) |
 
 ## Implantação e backup
 
 **O que é:** uma imagem Docker com a aplicação, executada em um servidor da rede da empresa.
 
-**Como é feito:** a imagem é construída a partir do repositório; o arquivo SQLite fica em um volume; a configuração (fuso, domínios permitidos, administradores da instalação, SMTP) vem de variáveis de ambiente; uma rotina diária gera o backup consistente e o copia para fora do servidor.
+**Como é feito:** a imagem é construída a partir do repositório; o arquivo SQLite fica em um volume; a configuração (fuso, domínios permitidos, administradores da instalação, SMTP, nome e endereço do remetente dos e-mails) vem de variáveis de ambiente; uma rotina diária gera o backup consistente e o copia para fora do servidor.
 
 | Cuidado | O que pode dar errado | Como tratamos |
 |---|---|---|
