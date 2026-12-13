@@ -5,7 +5,7 @@ title: E-mails do sistema
 description: "Como todo e-mail do sistema chega ao colaborador e como ele é: remetente, aparência e rodapé padrão, prazo de entrega e novas tentativas, ordem, quais confirmações a pessoa pode desligar em \"Minha conta\" e o que um e-mail nunca pode conter."
 prefix: MAIL
 audience: colaborador
-version: 1.0.0
+version: 1.1.0
 status: approved
 owner: Product
 ---
@@ -83,7 +83,7 @@ Termos:
 | REQ-MAIL-012 | O rodapé de cada confirmação diz qual opção estava ligada quando a ação foi feita e tem o link "Escolher quais e-mails receber", que abre a seção "E-mails" de "Minha conta" e exige ter entrado (REQ-ACC-011). | Dono do produto, 2026-12-12 | automated |
 | REQ-MAIL-013 | Nenhum link de e-mail do sistema entra no sistema sem a pessoa ter entrado, nem faz uma ação ao ser aberto (por exemplo, desligar uma confirmação ou cancelar uma reserva): todo link só abre uma página, que exige ter entrado (REQ-ACC-011). A única exceção são os links da forma de entrar, se ela usar link. | Dono do produto, 2026-12-12 | automated |
 | REQ-MAIL-014 | Um e-mail do sistema nunca contém dados de outra pessoa: nem nome, nem e-mail, nem reservas. Ele traz só dados da pessoa que o recebe e das reservas dela; o e-mail de cancelamento pelo administrador não diz qual administrador cancelou. A exceção é o motivo de um cancelamento pelo administrador (REQ-BKADM-008): é texto livre do administrador, que vai como ele o escreveu, mesmo que cite outra pessoa; o administrador é avisado disso ao escrever (REQ-BKADM-008). | Dono do produto, 2026-12-12 | automated |
-| REQ-MAIL-015 | Os e-mails da forma de entrar seguem o prazo e as novas tentativas de REQ-MAIL-007, mas não esperam na fila de REQ-MAIL-008 atrás de e-mails sobre reservas e, quando o sistema desiste, não passam para [Envios de e-mail que falharam](envios-de-e-mail-que-falharam.md) nem para nenhuma tela: ninguém além da pessoa vê o conteúdo deles. Se o e-mail não chegar, a pessoa pede de novo na entrada. | Alerta da revisão (administrador entrando como outra pessoa), 2026-12-12 | automated |
+| REQ-MAIL-015 | Os e-mails da forma de entrar seguem o prazo de REQ-MAIL-007, mas as novas tentativas só acontecem enquanto o que o e-mail traz ainda vale, e com o intervalo que a forma de entrar definir (em [Entrar com e-mail da empresa](entrar-com-e-mail-da-empresa.md), 10 minutos, com nova tentativa a cada 1 minuto, REQ-LOGIN-010); eles não esperam na fila de REQ-MAIL-008 atrás de e-mails sobre reservas e, quando o sistema desiste, não passam para [Envios de e-mail que falharam](envios-de-e-mail-que-falharam.md) nem para nenhuma tela: ninguém além da pessoa vê o conteúdo deles. Se o e-mail não chegar, a pessoa pede de novo na entrada. | Alerta da revisão (administrador entrando como outra pessoa), 2026-12-12; Entrar com e-mail da empresa, 2026-12-12 | automated |
 
 ## Erros
 
