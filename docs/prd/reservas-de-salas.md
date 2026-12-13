@@ -5,7 +5,7 @@ title: Reservas de salas
 description: "Grade semanal de segunda a sexta em faixas de meia hora onde o colaborador vê quem reservou cada sala e os detalhes de cada sala, reserva sem conflito de horário, altera e cancela a própria reserva, com confirmação por e-mail."
 prefix: BOOK
 audience: colaborador
-version: 1.1.0
+version: 1.2.0
 status: approved
 owner: Product
 ---
@@ -37,10 +37,10 @@ Fica para outros PRDs:
 - quem é a pessoa, o nome mostrado na reserva, a sessão e a desativação de quem sai da empresa: [Conta](conta.md);
 - quais salas existem, com sua descrição e suas características: [Salas](salas.md);
 - o horário de funcionamento da empresa e os feriados, definidos pelo administrador: [Calendário de funcionamento](calendario-de-funcionamento.md);
-- ver todas as reservas, alterar e cancelar as de outras pessoas, o que fazer com reservas de salas ou pessoas desativadas e o registro de quem mudou o quê: [Gestão de reservas pelo administrador](gestao-de-reservas-pelo-administrador.md);
+- ver todas as reservas, cancelar as que ficaram em sala desativada, de pessoa desativada ou fora do calendário, o registro de quem cancelou e as reservas canceladas de cada dia, que só o administrador vê na grade: [Gestão de reservas pelo administrador](gestao-de-reservas-pelo-administrador.md);
 - o que funciona no celular: [Acessar o sistema](acessar-o-sistema.md).
 
-Efeitos que outros PRDs decidem: uma reserva do colaborador pode ser alterada ou cancelada pelo administrador. Uma reserva pode ficar em uma sala desativada, em um dia que passou a ser feriado ou fora do horário de funcionamento depois que ele mudou; o que o colaborador vê nesse caso está em REQ-BOOK-025.
+Efeitos que outros PRDs decidem: uma reserva do colaborador só pode ser cancelada pelo administrador quando fica em sala desativada ou excluída ou fora do calendário, ou quando a conta do colaborador é desativada (REQ-BKADM-004 e 006); o colaborador ativo recebe um e-mail (REQ-BKADM-010), e o administrador nunca altera a reserva. Uma reserva pode ficar em uma sala desativada, em um dia que passou a ser feriado ou fora do horário de funcionamento depois que ele mudou; o que o colaborador vê nesse caso está em REQ-BOOK-025.
 
 Termos usados aqui:
 
@@ -117,7 +117,7 @@ As mensagens de cada erro estão em Mensagens. Depois de qualquer erro, exceto E
 | ERR-BOOK-004 | Ao reservar ou alterar | O dia é feriado (cadastrado depois que a grade foi aberta, ou reserva já existente em dia que virou feriado) | Escolher outro dia, ou cancelar a reserva existente | automated |
 | ERR-BOOK-005 | Ao reservar ou alterar | A sala foi desativada | Escolher outra sala, ou cancelar a reserva existente | automated |
 | ERR-BOOK-006 | Ao reservar ou alterar | O horário escolhido está fora do horário de funcionamento, que pode ter mudado depois que a grade foi aberta | Escolher um horário dentro do funcionamento, ou cancelar a reserva existente | automated |
-| ERR-BOOK-007 | Ao alterar ou cancelar | A reserva é de outra pessoa (a tela não oferece a opção; acontece com uma requisição feita fora da tela) | Pedir a quem reservou ou ao administrador | automated |
+| ERR-BOOK-007 | Ao alterar ou cancelar | A reserva é de outra pessoa (a tela não oferece a opção; acontece com uma requisição feita fora da tela) | Pedir a quem reservou | automated |
 | ERR-BOOK-008 | Ao alterar ou cancelar | A reserva já foi cancelada, em outra aba ou pelo administrador | Nada a fazer | automated |
 | ERR-BOOK-009 | Ao alterar ou cancelar | A reserva terminou depois que a grade foi aberta | Nada a fazer | automated |
 | ERR-BOOK-010 | Ao cancelar uma reserva em andamento | A reserva entrou na última faixa depois que a grade foi aberta | Nada a fazer | automated |
@@ -186,7 +186,7 @@ Todas no fuso da empresa.
 - Lista de "minhas reservas": as reservas da pessoa são vistas na grade.
 - Convite de calendário e aviso aos participantes da reunião: só quem reservou recebe e-mail.
 - Regras sobre o conteúdo do assunto, além do tamanho.
-- Ver, alterar ou cancelar reservas de outras pessoas: é do administrador, em [Gestão de reservas pelo administrador](gestao-de-reservas-pelo-administrador.md).
+- Alterar ou cancelar reservas de outras pessoas, ou ver as canceladas: o colaborador não faz; o administrador vê as canceladas e cancela só as que ficaram em sala desativada, de pessoa desativada ou fora do calendário, em [Gestão de reservas pelo administrador](gestao-de-reservas-pelo-administrador.md).
 
 ## Checklist
 
