@@ -3,7 +3,7 @@ id: SYS-PLATFORM
 type: system-doc
 title: Plataforma
 description: Como o sistema de agendamento de salas é montado e implantado, e as convenções que toda parte dele segue (dados, horários, erros, autenticação, e-mail, backup).
-version: 1.3.0
+version: 1.4.0
 status: approved
 owner: Tech lead
 serves: []
@@ -81,20 +81,22 @@ flowchart LR
 
 **O que é:** cada pessoa entra com o e-mail da empresa; as regras de conta e de entrada ficam nos PRDs de Conta e de entrada com e-mail.
 
-**Como é feito:** depois de entrar, a sessão é um cookie `HttpOnly`, `Secure` e `SameSite=Lax` com um identificador aleatório guardado no banco, para que a sessão possa ser encerrada no servidor. O mecanismo de entrada (link mágico ou senha) será decidido no PRD de entrada e registrado em uma ADR se houver alternativa real.
+**Como é feito:** depois de entrar, a sessão é um cookie `HttpOnly`, `Secure` e `SameSite=Lax` com um identificador aleatório guardado no banco, para que a sessão possa ser encerrada no servidor. A entrada é por código de 6 dígitos enviado por e-mail ([Entrar com e-mail da empresa](../prd/entrar-com-e-mail-da-empresa.md)): o código é guardado só como hash, ligado ao e-mail e a um identificador do navegador que o pediu (cookie próprio, também `HttpOnly` e `Secure`), com validade, contagem de erros e limite de pedidos por e-mail gravados no banco.
 
 | Cuidado | O que pode dar errado | Como tratamos |
 |---|---|---|
-| Rede interna sem TLS | Na rede da empresa, sem HTTPS, o cookie de sessão e os links de entrada trafegam em texto aberto | Proxy reverso com certificado interno na frente do contêiner; cookie `Secure` |
+| Rede interna sem TLS | Na rede da empresa, sem HTTPS, o cookie de sessão e os códigos de entrada trafegam em texto aberto | Proxy reverso com certificado interno na frente do contêiner; cookie `Secure` |
 | E-mails de fora da empresa | Alguém de fora cria conta e reserva salas | Só domínios configurados podem entrar; maiúsculas não diferenciam e "+" é recusado (REQ-ACC-001, 003) |
 | Configuração de domínios e administradores da instalação | Uma lista vazia ou um e-mail fora dos domínios deixa o sistema sem administrador | Os domínios e a lista de administradores da instalação vêm da configuração do contêiner e passam a valer quando ele reinicia; o contêiner não sobe com lista vazia ou com e-mail fora dos domínios ou com "+". O papel não é guardado na conta: toda requisição o calcula da lista em vigor, e não há tela nem rota que promova ou rebaixe. A cada início, contas desativadas cujo e-mail está na lista voltam a ser ativas, e contas de domínios que saíram da configuração ficam desativadas, com as sessões apagadas (REQ-ACC-008, 010, 020) |
 | Ficar sem administrador | Todos os administradores da lista perdem o domínio ou saem da empresa | Quem mantém o sistema coloca um e-mail válido na lista e reinicia o contêiner (REQ-ACC-010, 020) |
 | Sessão roubada ou esquecida | Um computador compartilhado fica conectado | Sessão com validade de 30 dias desde o último uso, renovada só por ações da pessoa, e saída que encerra a sessão no servidor (REQ-ACC-012, 014) |
+| Código adivinhado ou visto por outra pessoa | Alguém tenta códigos até acertar, ou usa um código visto na tela de outra pessoa | 6 dígitos sorteados com gerador criptográfico; 5 erros invalidam os códigos do navegador, 5 pedidos por hora por e-mail; o código só vale no navegador que o pediu; comparação em tempo constante (REQ-LOGIN-003, 004, 006) |
+| Entrada que revela contas | Respostas ou tempos diferentes para e-mail com conta, sem conta ou desativado mostram quem saiu da empresa | Mesmo caminho e mesmo tempo de resposta para todo e-mail da empresa; a situação da conta só é olhada depois do código certo (REQ-ACC-022, REQ-LOGIN-002) |
 | Pessoa desativada ainda conectada | Quem saiu da empresa continua usando uma sessão aberta | Desativar apaga no servidor todas as sessões da pessoa; toda requisição confere a situação e o papel atuais da conta, não os do momento da entrada (REQ-ACC-009, 016) |
 
 ## E-mail
 
-**O que é:** a aplicação envia e-mails (avisos de reserva e, se o mecanismo de entrada usar, links de entrada) pelo servidor SMTP da empresa.
+**O que é:** a aplicação envia e-mails (avisos de reserva e códigos de entrada) pelo servidor SMTP da empresa.
 
 **Como é feito:** envio depois que a gravação no banco foi confirmada, nunca dentro da transação.
 
