@@ -9,6 +9,15 @@ channel: knowledge_base
 
 As reservas de salas agora são feitas no sistema de agendamento, no lugar da planilha mensal. Você vê a mesma grade de antes (segunda a sexta, em faixas de meia hora), mas só você pode alterar ou cancelar a sua reserva, e você recebe a confirmação por e-mail.
 
+## Entrar
+
+Não há senha. Digite o seu e-mail da empresa e clique em **Enviar código**: você recebe por e-mail um código de 6 dígitos, que vale por 10 minutos e só no navegador em que você pediu. Digite o código e pronto: você continua conectado nesse navegador por 30 dias depois do último uso. Se o código não chegar, confira a caixa de spam ou peça outro depois de 1 minuto. Na primeira vez, você confere o nome que vai aparecer nas suas reservas.
+<!-- pdd: REQ-LOGIN-002 -->
+<!-- pdd: REQ-LOGIN-003 -->
+<!-- pdd: REQ-LOGIN-006 -->
+<!-- pdd: REQ-ACC-005 -->
+<!-- pdd: REQ-ACC-012 -->
+
 ## Ver a grade da semana
 
 Ao entrar, você vê a grade da semana atual (no sábado e no domingo, a da semana seguinte): os dias de segunda a sexta, divididos em faixas de meia hora, para cada sala disponível. Cada faixa reservada mostra sempre o nome de quem reservou. Se a reserva tem assunto, ele aparece junto do nome, para você saber, por exemplo, que é uma reunião com cliente. Se não tem, a reserva mostra só o nome.
