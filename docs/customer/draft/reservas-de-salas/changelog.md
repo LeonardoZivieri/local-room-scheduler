@@ -11,7 +11,7 @@ A partir de {a definir: data de lançamento}, as salas de reunião são reservad
 
 O que muda para você:
 
-- **A mesma grade, sem sobrescrever.** Segunda a sexta, em faixas de meia hora, com o nome de quem reservou e, se houver, o assunto: agora dá para saber que aquela reunião é com um cliente. Só você e o administrador podem alterar ou cancelar a sua reserva.
+- **A mesma grade, sem sobrescrever.** Segunda a sexta, em faixas de meia hora, com o nome de quem reservou e, se houver, o assunto: agora dá para saber que aquela reunião é com um cliente. Só você pode alterar ou cancelar a sua reserva.
 - **Sem conflito.** Se o horário já está ocupado, o sistema avisa na hora, mesmo que outra pessoa tenha reservado segundos antes.
 - **Alterar em vez de apagar e escrever de novo:** mude o dia, a sala, o horário ou o assunto da sua reserva.
 - **Terminou antes? Libere a sala.** Cancelar durante a reunião libera o resto do horário.

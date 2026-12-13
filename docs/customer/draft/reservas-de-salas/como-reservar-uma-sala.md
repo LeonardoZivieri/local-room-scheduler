@@ -7,7 +7,7 @@ channel: knowledge_base
 
 # Como reservar uma sala de reunião
 
-As reservas de salas agora são feitas no sistema de agendamento, no lugar da planilha mensal. Você vê a mesma grade de antes (segunda a sexta, em faixas de meia hora), mas só você e o administrador podem alterar ou cancelar a sua reserva, e você recebe a confirmação por e-mail.
+As reservas de salas agora são feitas no sistema de agendamento, no lugar da planilha mensal. Você vê a mesma grade de antes (segunda a sexta, em faixas de meia hora), mas só você pode alterar ou cancelar a sua reserva, e você recebe a confirmação por e-mail.
 
 ## Ver a grade da semana
 
@@ -80,14 +80,16 @@ Se a reunião já começou, cancelar encerra a reserva no fim da faixa atual e l
 
 ## Quem pode mexer na sua reserva
 
-Só você e o administrador podem alterar ou cancelar a sua reserva. Outras pessoas veem o seu nome e o assunto, mas não têm a opção de alterar nem de cancelar. Se o administrador cancelar uma reserva sua, você recebe um e-mail.
+Só você pode alterar ou cancelar a sua reserva. Outras pessoas veem o seu nome e o assunto, mas não têm a opção de alterar nem de cancelar. O administrador só cancela uma reserva sua quando ela ficou em uma sala desativada ou fora do calendário (veja a seção seguinte); nesse caso você recebe um e-mail com o que aconteceu e, se ele escreveu, o motivo.
 <!-- pdd: REQ-BOOK-017 -->
-<!-- candidate REQ (PRD Gestão de reservas pelo administrador): o administrador altera ou cancela qualquer reserva; a pessoa recebe e-mail quando o administrador cancela -->
+<!-- pdd: REQ-BKADM-006 -->
+<!-- pdd: REQ-BKADM-010 -->
 
 ## Quando a sala, o dia ou o horário deixam de valer
 
-Se o administrador desativar a sala, cadastrar o dia como feriado ou mudar o horário de funcionamento depois que você reservou, a sua reserva continua na grade, com o aviso "Sala desativada", "Feriado: {nome do feriado}" ou "Fora do horário de funcionamento" (ou mais de um, quando vários valem). Você pode cancelá-la, mas não alterá-la: para mudar, cancele e faça uma reserva nova em outra sala ou horário.
+Se o administrador desativar a sala, cadastrar o dia como feriado ou mudar o horário de funcionamento depois que você reservou, a sua reserva continua na grade, com o aviso "Sala desativada", "Feriado: {nome do feriado}" ou "Fora do horário de funcionamento" (ou mais de um, quando vários valem). Você pode cancelá-la, mas não alterá-la: para mudar, cancele e faça uma reserva nova em outra sala ou horário. O administrador também pode cancelá-la (ou, se a reunião já começou, encerrá-la no fim da faixa atual); você recebe um e-mail quando isso acontece.
 <!-- pdd: REQ-BOOK-025 -->
+<!-- pdd: REQ-BKADM-007 -->
 
 ## Quando algo não dá certo
 
@@ -99,7 +101,7 @@ Se o administrador desativar a sala, cadastrar o dia como feriado ou mudar o hor
 | "{data} é feriado: {nome do feriado}." | O administrador cadastrou o dia como feriado depois que você abriu a grade | Escolha outro dia. Se a reserva já existia, você pode cancelá-la |
 | "Essa sala não está mais disponível." | O administrador desativou a sala depois que você abriu a grade | Escolha outra sala. Se a reserva já existia, você pode cancelá-la |
 | "Esse horário está fora do horário de funcionamento." | O horário de funcionamento mudou depois que você abriu a grade | Escolha um horário dentro do funcionamento. Se a reserva já existia, você pode cancelá-la |
-| "Você só pode alterar ou cancelar as suas reservas." | A reserva é de outra pessoa | Peça a quem reservou ou ao administrador |
+| "Você só pode alterar ou cancelar as suas reservas." | A reserva é de outra pessoa | Peça a quem reservou |
 | "Essa reserva não existe mais." | A reserva que você tentou alterar ou cancelar já foi cancelada (por você em outra aba ou pelo administrador) | Nada a fazer: a grade é atualizada |
 | "Essa reserva já terminou." | A reserva terminou depois que você abriu a grade | Nada a fazer |
 | "A reunião já está na última faixa: não há horário para liberar." | A reunião entrou na última faixa depois que você abriu a grade | Nada a fazer |
