@@ -12,9 +12,18 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+      # This repository uses SHA-256 object format, which actions/checkout cannot fetch
+      # ("mismatched algorithms: client sha1; server sha256"). A plain git clone detects the
+      # server's format by itself. It fetches every branch, so origin/<base> exists on pull requests.
+      - name: Checkout (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" clone --no-checkout \
+            "https://github.com/${{ github.repository }}.git" .
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" fetch origin "$GITHUB_REF"
+          git checkout --detach FETCH_HEAD
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
