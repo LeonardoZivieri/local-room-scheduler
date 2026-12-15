@@ -19,4 +19,6 @@ O que muda para você:
 - **Reservas até o fim do mês seguinte**, com qualquer duração dentro do dia. Feriados já aparecem bloqueados na grade.
 - **No celular, pelo navegador:** ver, reservar, alterar e cancelar.
 
+Como chegar: abra {a definir: endereço do sistema} no navegador, de dentro da rede da empresa; de fora, conecte a VPN antes. Se o navegador mostrar um aviso de segurança, siga a {a definir: link da página de ajuda na base de conhecimento} para conferir o certificado e aceitar o aviso só nesse endereço. <!-- pdd: REQ-ACCESS-005 -->
+
 Como usar: [Como reservar uma sala de reunião](como-reservar-uma-sala.md).
