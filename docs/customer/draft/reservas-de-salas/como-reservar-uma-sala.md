@@ -1,7 +1,7 @@
 ---
 type: customer-artifact
 title: Como reservar uma sala de reunião
-description: Página de ajuda para o colaborador sobre ver a grade da semana, reservar uma sala, alterar e cancelar a própria reserva.
+description: Página de ajuda para o colaborador sobre ver a grade da semana, as visões do celular, reservar uma sala, alterar e cancelar a própria reserva.
 channel: knowledge_base
 ---
 
@@ -36,10 +36,28 @@ Todas as salas funcionam no horário da empresa, hoje das 08:00 às 18:00: a pri
 Nos feriados cadastrados pelo administrador, o dia aparece na grade com o nome do feriado e não aceita reservas.
 <!-- pdd: REQ-BOOK-003 -->
 
-Use as setas para ir à semana seguinte ou voltar até a semana atual. Você pode reservar até o último dia do mês seguinte ao atual: em dezembro, por exemplo, até 31 de janeiro. Na última semana, os dias depois dessa data aparecem vazios e ainda não aceitam reserva. Semanas que já passaram não aparecem; na semana atual, os dias e horários que já passaram aparecem só para consulta.
+Use as setas para ir à semana seguinte ou voltar até a semana atual. Você pode reservar até o último dia do mês seguinte ao atual: em dezembro, por exemplo, até 31 de janeiro. Na última semana, os dias depois dessa data aparecem com ⊘ e "Ainda não abre", e ainda não aceitam reserva. Semanas que já passaram não aparecem; na semana atual, os dias e horários que já passaram aparecem só para consulta.
 <!-- pdd: REQ-BOOK-005 -->
 
+Ao lado do nome de cada sala, em cada dia, um símbolo mostra quanto do dia já está reservado: ○ verde e "Livre" (menos de 60%), ◐ amarelo e "Movimentada" (de 60% a 80%), ● vermelho e "Quase cheia" (mais de 80%). Quando não sobra nenhum horário para reservar naquele dia, aparece ⊘ cinza com o motivo: "Ainda não abre" (depois do último dia em que dá para reservar), "Sala desativada", "Feriado", "Encerrado" (o expediente do dia já acabou) ou "Lotada" (o que resta do dia já está todo reservado).
+<!-- pdd: REQ-BOOK-031 -->
+
 Se outra pessoa reservar uma sala enquanto você está com a grade aberta, a reserva dela aparece quando você recarregar a página. Se você tentar reservar o mesmo horário antes disso, o sistema avisa que ele já está ocupado e atualiza a grade.
+
+## No celular
+
+No celular, ou em qualquer tela estreita, a grade da semana não caberia. No lugar dela, você escolhe entre duas visões e pode alternar quando quiser; o sistema lembra a última que você usou.
+
+- **Por dia** (a primeira vez abre nesta, em hoje): os dias seguem um abaixo do outro e, em cada dia, há um cartão para cada sala com o tempo livre, o maior intervalo livre e o símbolo de ocupação (nos cartões aparece só o símbolo). Para pular para uma data, use o calendário.
+- **Por sala:** escolha a sala e veja um cartão por dia, com as mesmas informações.
+
+Toque num cartão para abrir o dia daquela sala: as faixas de meia hora, de cima para baixo, com quem reservou cada uma. Dali você reserva, altera e cancela como na grade da semana.
+<!-- pdd: REQ-BOOK-028 -->
+<!-- pdd: REQ-BOOK-029 -->
+<!-- pdd: REQ-BOOK-030 -->
+
+Se a conexão cair bem na hora em que você reserva e você tentar de novo, não se preocupe: se a reserva já tinha sido feita igualzinha, o sistema só avisa "Essa reserva já existia e está confirmada", sem criar outra nem mandar outro e-mail.
+<!-- pdd: REQ-BOOK-032 -->
 
 ## Reservar uma sala
 

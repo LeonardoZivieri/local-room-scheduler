@@ -28,7 +28,7 @@ Quem age é o colaborador. O administrador é um colaborador com permissões a m
 - o aviso de segurança do certificado e a página de ajuda que ensina a reconhecê-lo, a queda de conexão, a repetição de uma ação já feita e a atualização do sistema com uma página aberta;
 - uso só com teclado e com zoom.
 
-O que se faz depois de chegar fica nos PRDs de cada capacidade, como [Entrar com e-mail da empresa](entrar-com-e-mail-da-empresa.md), [Conta](conta.md) e [Reservas de salas](reservas-de-salas.md). Como a grade se organiza para caber no celular é de [Reservas de salas](reservas-de-salas.md); este PRD só exige que ela caiba (REQ-ACCESS-003).
+O que se faz depois de chegar fica nos PRDs de cada capacidade, como [Entrar com e-mail da empresa](entrar-com-e-mail-da-empresa.md), [Conta](conta.md) e [Reservas de salas](reservas-de-salas.md). Como a grade se organiza para caber no celular é de [Reservas de salas](reservas-de-salas.md) (REQ-BOOK-028 a 031); este PRD só exige que ela caiba (REQ-ACCESS-003).
 
 **Telas do colaborador:** entrada, tela do código, boas-vindas, grade, detalhes da sala, reservar, alterar e cancelar reserva, "Minha conta" e sair. **Telas só de administrador:** as de [Salas](salas.md), [Pessoas](pessoas.md), [Calendário de funcionamento](calendario-de-funcionamento.md), [Gestão de reservas pelo administrador](gestao-de-reservas-pelo-administrador.md) e [Envios de e-mail que falharam](envios-de-e-mail-que-falharam.md).
 
@@ -69,7 +69,6 @@ O que se faz depois de chegar fica nos PRDs de cada capacidade, como [Entrar com
 - Uso sem conexão.
 - Evitar o aviso de segurança do certificado: o dono do produto aceitou o aviso em 2026-12-14 (REQ-ACCESS-005).
 - Tempo de resposta: é qualidade do produto todo e fica num PRD de plataforma, ainda não escrito.
-- Como a grade se organiza no celular: [Reservas de salas](reservas-de-salas.md).
 - Conformidade completa com o nível AA das WCAG, como leitor de tela e contraste: aqui só teclado e zoom (REQ-ACCESS-008).
 - Telas só de administrador confortáveis no celular (REQ-ACCESS-004).
 
