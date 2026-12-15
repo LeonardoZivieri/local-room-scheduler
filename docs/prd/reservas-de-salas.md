@@ -5,7 +5,7 @@ title: Reservas de salas
 description: "Grade semanal de segunda a sexta em faixas de meia hora onde o colaborador vê quem reservou cada sala e os detalhes de cada sala, reserva sem conflito de horário, altera e cancela a própria reserva, com confirmação por e-mail."
 prefix: BOOK
 audience: colaborador
-version: 1.3.0
+version: 1.4.0
 status: approved
 owner: Product
 ---
@@ -77,7 +77,7 @@ stateDiagram-v2
 
 | ID | Requisito | Fonte | Verificação |
 |---|---|---|---|
-| REQ-BOOK-001 | Ao abrir, a grade mostra a semana atual, de segunda a sexta, dividida em faixas, para cada sala ativa. Sábado e domingo não aparecem. Uma sala desativada só aparece quando tem reservas na semana (REQ-BOOK-025); uma sala excluída em [Salas](salas.md) não aparece, nem com as reservas que teve. Todas as salas que aparecem ficam em ordem alfabética do nome (sem diferenciar maiúsculas nem acentos). Quando nenhuma sala aparece na semana, a grade mostra a mensagem "Nenhuma sala disponível." Em cada dia, ao lado do nome de cada sala, aparece a ocupação daquele dia (REQ-BOOK-031). | Dono do produto, 2026-12-08 e 2026-12-11 | automated |
+| REQ-BOOK-001 | Ao abrir, a grade mostra a semana atual, de segunda a sexta, dividida em faixas, para cada sala ativa. Sábado e domingo não aparecem. Uma sala desativada só aparece quando tem reservas na semana (REQ-BOOK-025); uma sala excluída em [Salas](salas.md) não aparece, nem com as reservas que teve. Todas as salas que aparecem ficam em ordem alfabética do nome (sem diferenciar maiúsculas nem acentos). Quando nenhuma sala aparece na semana, a grade mostra a mensagem "Nenhuma sala disponível." Em cada dia, ao lado do nome de cada sala, aparece a ocupação daquele dia (REQ-BOOK-031). Quando as salas não cabem na largura da tela, só a área da grade rola para o lado, com os nomes das salas e dos dias sempre visíveis; a página em volta não rola (REQ-ACCESS-003). | Dono do produto, 2026-12-08 e 2026-12-11 | automated |
 | REQ-BOOK-002 | Cada sala mostra as faixas dentro do horário de funcionamento. Com o horário da empresa de hoje, 08:00 às 18:00, a primeira faixa é 08:00–08:30 e a última 17:30–18:00. Faixas fora do horário de funcionamento só aparecem quando têm reserva (REQ-BOOK-025). | Dono do produto, 2026-12-08 e 2026-12-10 | automated |
 | REQ-BOOK-003 | Um dia cadastrado como feriado aparece na grade com o nome do feriado, e nenhuma sala aceita reserva nesse dia. Reservas feitas antes do cadastro do feriado continuam aparecendo (REQ-BOOK-025). | Dono do produto, 2026-12-10 | automated |
 | REQ-BOOK-004 | Cada faixa reservada mostra, para qualquer colaborador, o nome de quem reservou e, quando houver, o assunto da reunião. Sem assunto, mostra só o nome. | Dono do produto, 2026-12-10 | automated |
