@@ -5,7 +5,7 @@ title: Pessoas
 description: "Como o administrador vê as pessoas que têm conta, com o último uso e as reservas por acontecer de cada uma, corrige o nome de alguém, e desativa, reativa e exclui a conta de quem deixa a empresa."
 prefix: PPL
 audience: administrador
-version: 1.0.0
+version: 1.1.0
 status: approved
 owner: Product
 ---
@@ -98,8 +98,8 @@ O que a tela mostra depois de cada erro:
 
 | ID | Quando acontece | Causa | Como resolver | Verificação |
 |---|---|---|---|---|
-| ERR-PPL-001 | Ao abrir a tela ou mandar um pedido sem ser administrador | A pessoa não é administrador (a tela não aparece para o colaborador; acontece com o endereço digitado, uma requisição feita fora da tela ou quem saiu da lista de administradores com a tela aberta) | Pedir a um administrador | automated |
-| ERR-PPL-002 | Ao corrigir o nome, desativar, reativar, excluir ou abrir "Ver reservas" | A conta foi excluída por outro administrador depois que a tela foi aberta | Nada a fazer; a lista é atualizada | automated |
+| ERR-PPL-001 | Ao abrir a tela ou mandar um pedido sem ser administrador | A pessoa não é administrador (a tela não aparece para o colaborador; acontece com o endereço digitado, uma requisição feita fora da tela ou quem saiu da lista de administradores com a tela aberta). O pedido de um colaborador para mudar o nome de outra pessoa recebe ERR-ACC-005, de [Conta](conta.md) (REQ-ACC-021), e não este erro | Pedir a um administrador | automated |
+| ERR-PPL-002 | Ao corrigir o nome, desativar, reativar, excluir ou abrir "Ver reservas" | A conta foi excluída por outro administrador depois que a tela foi aberta (a repetição do próprio pedido mostra a mesma mensagem de sucesso, REQ-ACCESS-011) | Nada a fazer; a lista é atualizada | automated |
 | ERR-PPL-003 | Ao escolher excluir uma conta | A pessoa tem reservas futuras | Cancelar essas reservas em [Gestão de reservas pelo administrador](gestao-de-reservas-pelo-administrador.md) e excluir de novo | automated |
 | ERR-PPL-004 | Ao confirmar a exclusão de uma conta | A conta está ativa (foi reativada por outro administrador depois que a tela foi aberta, ou o pedido foi feito fora da tela); se ela também virou administradora, vale ERR-PPL-005 | Desativar a conta antes de excluir | automated |
 | ERR-PPL-005 | Ao escolher ou confirmar desativar ou excluir uma conta | A pessoa é administrador (o e-mail entrou na lista de administradores depois que a tela foi aberta, ou o pedido foi feito fora da tela) | Nada a fazer pela tela: só sai da lista de administradores quem a instalação tirar dela (REQ-ACC-010) | automated |
