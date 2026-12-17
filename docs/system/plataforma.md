@@ -3,7 +3,7 @@ id: SYS-PLATFORM
 type: system-doc
 title: Plataforma
 description: Como o sistema de agendamento de salas é montado e implantado, e as convenções que toda parte dele segue (dados, horários, erros, autenticação, e-mail, backup).
-version: 1.4.0
+version: 1.4.1
 status: approved
 owner: Tech lead
 serves: []
@@ -88,7 +88,7 @@ flowchart LR
 | Rede interna sem TLS | Na rede da empresa, sem HTTPS, o cookie de sessão e os códigos de entrada trafegam em texto aberto | Proxy reverso com certificado interno na frente do contêiner; cookie `Secure` |
 | E-mails de fora da empresa | Alguém de fora cria conta e reserva salas | Só domínios configurados podem entrar; maiúsculas não diferenciam e "+" é recusado (REQ-ACC-001, 003) |
 | Configuração de domínios e administradores da instalação | Uma lista vazia ou um e-mail fora dos domínios deixa o sistema sem administrador | Os domínios e a lista de administradores da instalação vêm da configuração do contêiner e passam a valer quando ele reinicia; o contêiner não sobe com lista vazia ou com e-mail fora dos domínios ou com "+". O papel não é guardado na conta: toda requisição o calcula da lista em vigor, e não há tela nem rota que promova ou rebaixe. A cada início, contas desativadas cujo e-mail está na lista voltam a ser ativas, e contas de domínios que saíram da configuração ficam desativadas, com as sessões apagadas (REQ-ACC-008, 010, 020) |
-| Ficar sem administrador | Todos os administradores da lista perdem o domínio ou saem da empresa | Quem mantém o sistema coloca um e-mail válido na lista e reinicia o contêiner (REQ-ACC-010, 020) |
+| Ficar sem administrador | Todos os administradores da lista saem da empresa. Perder o domínio não deixa ninguém sem administrador: o contêiner não sobe com um e-mail da lista fora dos domínios, então o e-mail sai da lista antes do domínio | Quem mantém o sistema coloca um e-mail válido na lista e reinicia o contêiner (REQ-ACC-010, 020) |
 | Sessão roubada ou esquecida | Um computador compartilhado fica conectado | Sessão com validade de 30 dias desde o último uso, renovada só por ações da pessoa, e saída que encerra a sessão no servidor (REQ-ACC-012, 014) |
 | Código adivinhado ou visto por outra pessoa | Alguém tenta códigos até acertar, ou usa um código visto na tela de outra pessoa | 6 dígitos sorteados com gerador criptográfico; 5 erros invalidam os códigos do navegador, 5 pedidos por hora por e-mail; o código só vale no navegador que o pediu; comparação em tempo constante (REQ-LOGIN-003, 004, 006) |
 | Entrada que revela contas | Respostas ou tempos diferentes para e-mail com conta, sem conta ou desativado mostram quem saiu da empresa | Mesmo caminho e mesmo tempo de resposta para todo e-mail da empresa; a situação da conta só é olhada depois do código certo (REQ-ACC-022, REQ-LOGIN-002) |
