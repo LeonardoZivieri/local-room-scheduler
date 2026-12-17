@@ -120,7 +120,7 @@ Se o administrador desativar a sala, cadastrar o dia como feriado ou mudar o hor
 
 ## Os e-mails que você recebe
 
-Os e-mails chegam em até 1 minuto, sempre do mesmo remetente, e só tratam das suas reservas. Responder a eles não adianta, porque ninguém lê as respostas: em caso de dúvida, procure um administrador. O link "Abrir a grade" leva à semana da reserva, depois que você entra.
+Os e-mails saem do sistema em até 1 minuto, sempre do mesmo remetente, e só tratam das suas reservas. Responder a eles não adianta, porque ninguém lê as respostas: em caso de dúvida, procure um administrador. O link "Abrir a grade" leva à semana da reserva, depois que você entra.
 <!-- pdd: REQ-MAIL-002 -->
 <!-- pdd: REQ-MAIL-003 -->
 <!-- pdd: REQ-MAIL-006 -->
@@ -146,7 +146,7 @@ Se não quiser receber as confirmações do que você mesmo faz, desligue cada u
 | "A reunião já está na última faixa: não há horário para liberar." | A reunião entrou na última faixa depois que você abriu a grade | Nada a fazer |
 | "A reunião já começou: se cancelar agora, ela termina às {fim da faixa atual}. Confirmar?" | A reunião começou enquanto você confirmava o cancelamento; nada foi cancelado | Confirme de novo para encerrar no fim da faixa atual, ou desista |
 | "A reunião já começou: só dá para mudar o fim e o assunto." | A reunião começou enquanto você alterava o dia, a sala ou o início | Mude só o fim ou o assunto |
-| "Não foi possível carregar a grade. Tente de novo em instantes." | O sistema não conseguiu carregar as reservas | Tente de novo. Se continuar, avise o administrador |
+| "Não foi possível carregar. Tente de novo em instantes." | O sistema não conseguiu carregar as reservas | Tente de novo. Se continuar, avise o administrador |
 | "Não foi possível concluir. Tente de novo em instantes." | O sistema não conseguiu gravar a mudança; nada foi alterado | Tente de novo. Se continuar, avise o administrador |
 | A reserva está na grade, mas o e-mail não chegou | O envio do e-mail falhou ou atrasou, ou você desligou essa confirmação em Minha conta | A reserva vale mesmo sem o e-mail: você viu a confirmação na tela. Confira a grade e as suas opções em Minha conta > E-mails; o administrador vê os envios que falharam |
 <!-- pdd: ERR-BOOK-001 -->
