@@ -3,7 +3,7 @@ id: SYS-PLATFORM
 type: system-doc
 title: Plataforma
 description: Como o sistema de agendamento de salas é montado e implantado, e as convenções que toda parte dele segue (dados, horários, erros, autenticação, e-mail, backup).
-version: 1.4.1
+version: 1.4.2
 status: approved
 owner: Tech lead
 serves: []
@@ -111,7 +111,7 @@ flowchart LR
 
 **O que é:** uma imagem Docker com a aplicação, executada em um servidor da rede da empresa.
 
-**Como é feito:** a imagem é construída a partir do repositório; o arquivo SQLite fica em um volume; a configuração (fuso, domínios permitidos, administradores da instalação, SMTP, nome e endereço do remetente dos e-mails) vem de variáveis de ambiente; uma rotina diária gera o backup consistente e o copia para fora do servidor.
+**Como é feito:** a imagem é construída a partir do repositório; o arquivo SQLite fica em um volume; a configuração (endereço do sistema, usado nos links dos e-mails; fuso; domínios permitidos, na ordem em que aparecem nas mensagens; administradores da instalação; SMTP; nome e endereço do remetente dos e-mails) vem de variáveis de ambiente; uma rotina diária gera o backup consistente e o copia para fora do servidor.
 
 | Cuidado | O que pode dar errado | Como tratamos |
 |---|---|---|
@@ -120,7 +120,7 @@ flowchart LR
 
 ## Onde cada requisito é garantido
 
-Ainda não há PRDs aprovados.
+Os PRDs aprovados estão em `docs/prd/`. Ainda não há código: quando houver, esta seção liga cada PRD ao serviço e aos testes que o garantem. Por enquanto há um só serviço, `app`, que garante todos.
 
 ## Contratos
 
