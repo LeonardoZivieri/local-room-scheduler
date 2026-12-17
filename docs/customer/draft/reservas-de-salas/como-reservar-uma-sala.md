@@ -39,7 +39,7 @@ Nos feriados cadastrados pelo administrador, o dia aparece na grade com o nome d
 Use as setas para ir à semana seguinte ou voltar até a semana atual. Você pode reservar até o último dia do mês seguinte ao atual: em dezembro, por exemplo, até 31 de janeiro. Na última semana, os dias depois dessa data aparecem com ⊘ e "Ainda não abre", e ainda não aceitam reserva. Semanas que já passaram não aparecem; na semana atual, os dias e horários que já passaram aparecem só para consulta.
 <!-- pdd: REQ-BOOK-005 -->
 
-Ao lado do nome de cada sala, em cada dia, um símbolo mostra quanto do dia já está reservado: ○ verde e "Livre" (menos de 60%), ◐ amarelo e "Movimentada" (de 60% a 80%), ● vermelho e "Quase cheia" (mais de 80%). Quando não sobra nenhum horário para reservar naquele dia, aparece ⊘ cinza com o motivo: "Ainda não abre" (depois do último dia em que dá para reservar), "Sala desativada", "Feriado", "Encerrado" (o expediente do dia já acabou) ou "Lotada" (o que resta do dia já está todo reservado).
+Ao lado do nome de cada sala, em cada dia, um símbolo mostra quanto do dia já está reservado: ○ verde e "Livre" (menos de 60%), ◐ amarelo e "Movimentada" (de 60% a 80%), ● vermelho e "Quase cheia" (mais de 80%). Quando não sobra nenhum horário para reservar naquele dia, aparece ⊘ cinza com o motivo: "Ainda não abre" (depois do último dia em que dá para reservar), "Sala desativada", "Feriado: {nome do feriado}", "Encerrado" (o expediente do dia já acabou) ou "Lotada" (o que resta do dia já está todo reservado).
 <!-- pdd: REQ-BOOK-031 -->
 
 Se outra pessoa reservar uma sala enquanto você está com a grade aberta, a reserva dela aparece quando você recarregar a página. Se você tentar reservar o mesmo horário antes disso, o sistema avisa que ele já está ocupado e atualiza a grade.
@@ -136,9 +136,9 @@ Se não quiser receber as confirmações do que você mesmo faz, desligue cada u
 |---|---|---|
 | "Esse horário já está reservado." | Já existe uma reserva em parte do horário que você escolheu, às vezes feita segundos antes de você confirmar | A grade é atualizada e mostra quem ocupa o horário. Escolha outro horário ou outra sala |
 | "Esse horário já terminou." | O horário escolhido acabou antes de você confirmar | Escolha a faixa em andamento ou uma seguinte |
-| "Reservas só podem ser feitas até {último dia do mês seguinte}." | A data está além do mês seguinte ao atual (por exemplo, a grade ficou aberta na virada do mês) | Reserve essa data a partir do primeiro dia do mês seguinte |
+| "Reservas só podem ser feitas até {último dia do mês seguinte}." | A data está além do mês seguinte ao atual (por exemplo, a grade ficou aberta na virada do mês) | Reserve essa data a partir do primeiro dia do mês anterior ao dela: para 15 de março, a partir de 1º de fevereiro |
 | "{data} é feriado: {nome do feriado}." | O administrador cadastrou o dia como feriado depois que você abriu a grade | Escolha outro dia. Se a reserva já existia, você pode cancelá-la |
-| "Essa sala não está mais disponível." | O administrador desativou a sala depois que você abriu a grade | Escolha outra sala. Se a reserva já existia, você pode cancelá-la |
+| "Essa sala não está mais disponível." | O administrador desativou ou excluiu a sala depois que você abriu a grade | Escolha outra sala. Se a reserva já existia, você pode cancelá-la |
 | "Esse horário está fora do horário de funcionamento." | O horário de funcionamento mudou depois que você abriu a grade | Escolha um horário dentro do funcionamento. Se a reserva já existia, você pode cancelá-la |
 | "Você só pode alterar ou cancelar as suas reservas." | A reserva é de outra pessoa | Peça a quem reservou |
 | "Essa reserva não está mais na grade: foi cancelada ou a sala foi excluída." | A reserva que você tentou alterar já foi cancelada por você em outra aba, ou a que você tentou alterar ou cancelar foi cancelada pelo administrador ou saiu com a exclusão da sala | Nada a fazer: a grade é atualizada |
