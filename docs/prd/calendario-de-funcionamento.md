@@ -5,7 +5,7 @@ title: Calendário de funcionamento
 description: "Como o administrador define o horário de funcionamento da empresa (de segunda a sexta) e cadastra os feriados, e o que acontece com as reservas que ficam fora do novo calendário."
 prefix: CAL
 audience: administrador
-version: 2.0.0
+version: 2.1.0
 status: approved
 owner: Product
 ---
@@ -78,9 +78,9 @@ As mensagens de cada erro estão em Mensagens. Em todos os erros, nada é gravad
 | ID | Quando acontece | Causa | Como resolver | Verificação |
 |---|---|---|---|---|
 | ERR-CAL-001 | Ao salvar o horário da empresa | Início igual ou depois do fim, ou horário fora dos limites de faixa (a tela só oferece hora cheia e meia hora; o segundo caso acontece com uma requisição feita fora da tela) | Escolher início antes do fim, em hora cheia ou meia hora | automated |
-| ERR-CAL-002 | Ao cadastrar um feriado | Já existe feriado nessa data | Editar o nome do feriado existente | automated |
+| ERR-CAL-002 | Ao cadastrar um feriado | Já existe feriado nessa data (a repetição do próprio pedido mostra a mesma mensagem de sucesso, REQ-ACCESS-011) | Editar o nome do feriado existente | automated |
 | ERR-CAL-003 | Ao cadastrar ou editar um feriado | Nome vazio (ou só com espaços) ou com mais de 50 caracteres | Escrever um nome de 1 a 50 caracteres | automated |
-| ERR-CAL-004 | Ao editar ou excluir um feriado | O feriado já foi excluído, por exemplo por outro administrador | Nada a fazer; a lista é atualizada | automated |
+| ERR-CAL-004 | Ao editar ou excluir um feriado | O feriado já foi excluído, por exemplo por outro administrador (a repetição do próprio pedido mostra a mesma mensagem de sucesso, REQ-ACCESS-011) | Nada a fazer; a lista é atualizada | automated |
 | ERR-CAL-005 | Ao confirmar uma mudança que afeta reservas | As reservas afetadas mudaram entre o aviso e a confirmação (outra reserva foi feita ou cancelada, ou outro administrador mudou o calendário) e ainda há reservas afetadas; quando não sobra nenhuma, a mudança é salva direto | Ver o novo número e confirmar de novo, ou desistir | automated |
 | ERR-CAL-006 | Ao abrir a tela ou mandar o pedido sem ser administrador | A pessoa não é administrador (a tela não aparece para o colaborador; acontece com o endereço digitado ou uma requisição feita fora da tela) | Pedir a um administrador | automated |
 | ERR-CAL-007 | Ao salvar o horário, ou ao cadastrar, editar ou excluir um feriado | O sistema não conseguiu gravar a mudança | Tentar de novo | automated |
