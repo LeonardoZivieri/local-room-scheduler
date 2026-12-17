@@ -141,7 +141,7 @@ Se não quiser receber as confirmações do que você mesmo faz, desligue cada u
 | "Essa sala não está mais disponível." | O administrador desativou a sala depois que você abriu a grade | Escolha outra sala. Se a reserva já existia, você pode cancelá-la |
 | "Esse horário está fora do horário de funcionamento." | O horário de funcionamento mudou depois que você abriu a grade | Escolha um horário dentro do funcionamento. Se a reserva já existia, você pode cancelá-la |
 | "Você só pode alterar ou cancelar as suas reservas." | A reserva é de outra pessoa | Peça a quem reservou |
-| "Essa reserva não existe mais." | A reserva que você tentou alterar ou cancelar já foi cancelada (por você em outra aba ou pelo administrador) | Nada a fazer: a grade é atualizada |
+| "Essa reserva não está mais na grade: foi cancelada ou a sala foi excluída." | A reserva que você tentou alterar já foi cancelada por você em outra aba, ou a que você tentou alterar ou cancelar foi cancelada pelo administrador ou saiu com a exclusão da sala | Nada a fazer: a grade é atualizada |
 | "Essa reserva já terminou." | A reserva terminou depois que você abriu a grade | Nada a fazer |
 | "A reunião já está na última faixa: não há horário para liberar." | A reunião entrou na última faixa depois que você abriu a grade | Nada a fazer |
 | "A reunião já começou: se cancelar agora, ela termina às {fim da faixa atual}. Confirmar?" | A reunião começou enquanto você confirmava o cancelamento; nada foi cancelado | Confirme de novo para encerrar no fim da faixa atual, ou desista |
