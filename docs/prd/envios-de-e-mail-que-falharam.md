@@ -5,7 +5,7 @@ title: Envios de e-mail que falharam
 description: "Como o administrador vê os e-mails sobre reservas que não saíram depois das novas tentativas, sabe quantos são por um número no acesso à tela, e decide reenviar ou ignorar, um a um ou todos; os ignorados ficam em uma aba própria, e tudo some depois de 7 dias."
 prefix: MAILFAIL
 audience: administrador
-version: 1.0.0
+version: 1.1.0
 status: approved
 owner: Product
 ---
@@ -78,7 +78,7 @@ stateDiagram-v2
 | REQ-MAILFAIL-007 | Na lista, o administrador ignora um envio, sem pedido de confirmação. O envio passa na hora para "Ignorados", e nada é enviado. | Dono do produto, 2026-12-12 | automated |
 | REQ-MAILFAIL-008 | Na lista, "Reenviar todos" e "Ignorar todos" pedem confirmação com o número de envios da lista. Ao desistir, nada muda. O número é o dos envios mostrados na tela carregada. Ao confirmar, cada envio mostrado na tela que está na lista no momento da confirmação é reenviado (REQ-MAILFAIL-004) ou ignorado (REQ-MAILFAIL-007), inclusive um que saiu e voltou à lista nesse meio-tempo; os mostrados que não estão mais na lista (reenviados ou ignorados por outro administrador, ou que sumiram por REQ-MAILFAIL-009) são pulados, e os que entraram na lista sem estar na tela não são incluídos. O administrador vê o resultado, com quantos foram reenviados ou ignorados e quantos foram pulados. Se o sistema não consegue gravar, nada do lote muda (ERR-MAILFAIL-004). | Dono do produto, 2026-12-12 | automated |
 | REQ-MAILFAIL-009 | Um envio some da lista e de "Ignorados", sem ser enviado, quando: passam 7 dias corridos (7 × 24 horas) desde que ele entrou na lista "A decidir" pela última vez, esteja ele na lista ou em "Ignorados" (ignorar não recomeça a contagem); ou a conta da pessoa é desativada ou excluída (REQ-ACC-016). Se a conta for reativada, os envios não voltam. | Dono do produto, 2026-12-12 | automated |
-| REQ-MAILFAIL-010 | Quando dois administradores agem sobre o mesmo envio ao mesmo tempo, só a primeira ação vale. A outra, e qualquer ação sobre um envio que não está naquela aba no momento do clique (reenviado, ignorado ou sumido por REQ-MAILFAIL-009), recebe ERR-MAILFAIL-003, e a tela é carregada de novo. Um envio que saiu e voltou à lista, e está nela no momento do clique, aceita a ação. | Dono do produto, 2026-12-12; mesmo padrão de REQ-BKADM-013 | automated |
+| REQ-MAILFAIL-010 | Quando dois administradores agem sobre o mesmo envio ao mesmo tempo, só a primeira ação vale. A outra, e qualquer ação sobre um envio que não está naquela aba no momento do clique (reenviado, ignorado ou sumido por REQ-MAILFAIL-009), recebe ERR-MAILFAIL-003, e a tela é carregada de novo. A repetição do mesmo pedido pelo mesmo administrador (REQ-ACCESS-011), de um envio ou de "Reenviar todos" e "Ignorar todos", não é uma ação nova: ele vê a mesma mensagem da primeira vez, sem erro, e nada é reenviado de novo. Um envio que saiu e voltou à lista, e está nela no momento do clique, aceita a ação. | Dono do produto, 2026-12-12; mesmo padrão de REQ-BKADM-013 | automated |
 
 ## Erros
 
@@ -86,7 +86,7 @@ stateDiagram-v2
 |---|---|---|---|---|
 | ERR-MAILFAIL-001 | Ao abrir a tela ou pedir uma ação | A pessoa não é administrador | Nada a fazer: a tela é só de administradores | automated |
 | ERR-MAILFAIL-002 | Ao abrir a tela | O sistema não conseguiu carregar os envios | Tentar de novo; se continuar, avisar quem mantém o sistema | automated |
-| ERR-MAILFAIL-003 | Ao reenviar ou ignorar um envio | O envio já saiu daquela aba: outro administrador agiu antes, passaram os 7 dias, ou a conta da pessoa foi desativada ou excluída | Nada a fazer: a tela mostra a situação atual | automated |
+| ERR-MAILFAIL-003 | Ao reenviar ou ignorar um envio | O envio já saiu daquela aba: outro administrador agiu antes, passaram os 7 dias, ou a conta da pessoa foi desativada ou excluída (a repetição do próprio pedido não recebe este erro, REQ-MAILFAIL-010) | Nada a fazer: a tela mostra a situação atual | automated |
 | ERR-MAILFAIL-004 | Ao reenviar ou ignorar, um ou todos | O sistema não conseguiu gravar; nada muda, nem em parte do lote | Tentar de novo em instantes | automated |
 
 ## Mensagens
