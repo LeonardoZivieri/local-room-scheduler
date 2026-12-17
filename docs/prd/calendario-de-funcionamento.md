@@ -5,7 +5,7 @@ title: Calendário de funcionamento
 description: "Como o administrador define o horário de funcionamento da empresa (de segunda a sexta) e cadastra os feriados, e o que acontece com as reservas que ficam fora do novo calendário."
 prefix: CAL
 audience: administrador
-version: 2.1.0
+version: 2.2.0
 status: approved
 owner: Product
 ---
@@ -58,31 +58,31 @@ Tudo no fuso da empresa.
 
 | ID | Requisito | Fonte | Verificação |
 |---|---|---|---|
-| REQ-CAL-001 | Só o administrador vê e muda o horário da empresa e os feriados. O colaborador não tem acesso a essa tela e vê os feriados só na grade de reservas. Quem não entrou no sistema é levado à entrada. | Dono do produto, 2026-12-10 | automated |
-| REQ-CAL-002 | O administrador define o horário da empresa: um início e um fim, iguais para segunda a sexta, em limites de faixa (hora cheia ou meia hora) entre 00:00 e 24:00, com o início antes do fim. Enquanto o administrador não define, vale 08:00 às 18:00. | Dono do produto, 2026-12-08 e 2026-12-10 | automated |
+| REQ-CAL-001 | Só o administrador vê e muda o horário da empresa e os feriados. O colaborador não tem acesso a essa tela e vê os feriados só na grade de reservas. Quem não entrou no sistema é levado à entrada, e quem deixou de ser administrador perde o acesso na primeira ação depois disso (REQ-ACC-009). | Dono do produto, 2026-12-10 | automated |
+| REQ-CAL-002 | O administrador define o horário da empresa: um início e um fim, iguais para segunda a sexta, em limites de faixa (hora cheia ou meia hora) entre 00:00 e 24:00, com o início antes do fim; o fim do dia aparece como 24:00. Enquanto o administrador não define, vale 08:00 às 18:00. | Dono do produto, 2026-12-08 e 2026-12-10 | automated |
 | REQ-CAL-003 | Um novo horário da empresa vale na hora, para todas as datas, em todas as salas. Se dois administradores salvam ao mesmo tempo, vale o último a salvar. | Dono do produto, 2026-12-10 e 2026-12-11 | automated |
-| REQ-CAL-004 | O administrador cadastra um feriado com data e nome. O nome é obrigatório, com 1 a 50 caracteres (espaços no começo e no fim são removidos). Qualquer data é aceita, inclusive passada ou em fim de semana, mas só pode haver um feriado por data. O feriado vale para o dia inteiro, em todas as salas. | Dono do produto, 2026-12-10 | automated |
+| REQ-CAL-004 | O administrador cadastra um feriado com data e nome. O nome é obrigatório, em uma linha, com 1 a 50 caracteres, contados como em REQ-ACCESS-012 (espaços no começo e no fim são removidos). Qualquer data é aceita, inclusive passada ou em fim de semana, mas só pode haver um feriado por data. O feriado vale para o dia inteiro, em todas as salas. | Dono do produto, 2026-12-10 | automated |
 | REQ-CAL-005 | Feriados não se repetem: cada data é cadastrada a cada ano. | Dono do produto, 2026-12-10 | automated |
-| REQ-CAL-006 | O administrador vê a lista de todos os feriados cadastrados, em ordem de data, com data, dia da semana e nome. | Dono do produto, 2026-12-10 | automated |
+| REQ-CAL-006 | O administrador vê a lista de todos os feriados cadastrados, inclusive os que já passaram, em ordem de data, do mais antigo ao mais recente, com a data, o dia da semana por extenso e o nome, como "25/12/2026, sexta-feira: Natal". Sem nenhum feriado, a lista mostra "Nenhum feriado cadastrado.". | Dono do produto, 2026-12-10 | automated |
 | REQ-CAL-007 | O administrador edita o nome de um feriado. O novo nome aparece na hora na lista e na grade. Editar o nome não mostra o aviso de REQ-CAL-009 nem envia e-mail. A data não pode ser editada: para mudá-la, exclui o feriado e cadastra outro. | Dono do produto, 2026-12-10 | automated |
-| REQ-CAL-008 | O administrador exclui um feriado, depois de confirmar. O dia volta a aceitar reservas na hora, e as reservas desse dia perdem o aviso "Feriado", sem e-mail. | Dono do produto, 2026-12-10 | automated |
-| REQ-CAL-009 | Antes de salvar um novo horário da empresa ou de cadastrar um feriado, quando a mudança afeta reservas, o administrador vê quantas são, inclusive as de pessoas desativadas, e escolhe confirmar ou desistir. Ao desistir, nada é gravado. Quando nenhuma reserva é afetada, salva direto. Ao confirmar, as reservas afetadas são contadas de novo, com o calendário daquele momento (ERR-CAL-005). | Dono do produto, 2026-12-10 | automated |
+| REQ-CAL-008 | O administrador exclui um feriado, depois de confirmar; ao desistir, nada muda. O dia volta a aceitar reservas na hora, se ainda puder recebê-las (de segunda a sexta, de hoje até o último dia reservável), e as reservas desse dia perdem o aviso "Feriado", sem e-mail; os avisos de sala e de horário continuam. | Dono do produto, 2026-12-10 | automated |
+| REQ-CAL-009 | Antes de salvar um novo horário da empresa ou de cadastrar um feriado, quando a mudança afeta reservas, o administrador vê quantas são, inclusive as de pessoas desativadas ou excluídas, e escolhe confirmar ou desistir. Ao desistir, nada é gravado. Quando nenhuma reserva é afetada, salva direto. Ao confirmar, as reservas afetadas são conferidas de novo, com as reservas e o calendário daquele momento: se não são as mesmas do aviso, mesmo que o número seja igual, o administrador recebe ERR-CAL-005. | Dono do produto, 2026-12-10 | automated |
 | REQ-CAL-010 | Reservas fora do calendário não são canceladas: continuam na grade com o aviso de REQ-BOOK-025, e quem reservou pode cancelá-las. Quando ampliar o horário ou excluir um feriado traz a reserva de volta para dentro do calendário, o aviso some, sem e-mail. | Dono do produto, 2026-12-10 | automated |
-| REQ-CAL-011 | Ao salvar, quem tem reserva afetada pela mudança recebe um e-mail por reserva, dizendo o motivo (feriado e seu nome, ou novo horário de funcionamento). Reservas que já estavam fora do calendário, que já terminaram ou de pessoas desativadas não geram e-mail. Uma reserva gravada antes do feriado ou do novo horário entra na contagem e recebe o e-mail; uma reserva pedida depois é recusada (ERR-BOOK-004 ou ERR-BOOK-006). | Dono do produto, 2026-12-10 | automated |
-| REQ-CAL-012 | A mudança do calendário vale mesmo que o e-mail não saia: falha no envio não desfaz a mudança. | Documento de sistema Plataforma, seção E-mail | automated |
+| REQ-CAL-011 | Ao salvar, quem tem reserva afetada pela mudança recebe um e-mail por reserva, dizendo o motivo (feriado e seu nome, ou novo horário de funcionamento). Reservas que já estavam fora do calendário, que já terminaram ou de pessoas desativadas ou excluídas não geram e-mail. Uma reserva gravada antes de o administrador salvar o feriado ou o novo horário entra na contagem e recebe o e-mail; uma reserva pedida depois de salvar é recusada (ERR-BOOK-004 ou ERR-BOOK-006). Excluir um feriado e cadastrá-lo de novo afeta de novo as reservas que tinham voltado ao calendário, e quem reservou recebe outro e-mail. | Dono do produto, 2026-12-10 | automated |
+| REQ-CAL-012 | A mudança do calendário vale mesmo que o e-mail não saia: falha no envio não desfaz a mudança. Se o sistema desiste do envio, ele passa para [Envios de e-mail que falharam](envios-de-e-mail-que-falharam.md) (REQ-MAIL-007). | Documento de sistema Plataforma, seção E-mail | automated |
 
 ## Erros
 
-As mensagens de cada erro estão em Mensagens. Em todos os erros, nada é gravado.
+As mensagens de cada erro estão em Mensagens. Em todos os erros, nada é gravado. ERR-CAL-008 aparece com o botão "Tentar de novo"; nos outros, a tela mostra o horário e a lista de feriados atuais. A ordem dos erros segue REQ-ACCESS-013: ao salvar o horário, ERR-CAL-006, 001, 005 e 007; ao cadastrar um feriado, ERR-CAL-006, 003, 002, 005 e 007; ao editar um feriado, ERR-CAL-006, 004, 003 e 007; ao excluir, ERR-CAL-006, 004 e 007.
 
 | ID | Quando acontece | Causa | Como resolver | Verificação |
 |---|---|---|---|---|
 | ERR-CAL-001 | Ao salvar o horário da empresa | Início igual ou depois do fim, ou horário fora dos limites de faixa (a tela só oferece hora cheia e meia hora; o segundo caso acontece com uma requisição feita fora da tela) | Escolher início antes do fim, em hora cheia ou meia hora | automated |
 | ERR-CAL-002 | Ao cadastrar um feriado | Já existe feriado nessa data (a repetição do próprio pedido mostra a mesma mensagem de sucesso, REQ-ACCESS-011) | Editar o nome do feriado existente | automated |
-| ERR-CAL-003 | Ao cadastrar ou editar um feriado | Nome vazio (ou só com espaços) ou com mais de 50 caracteres | Escrever um nome de 1 a 50 caracteres | automated |
+| ERR-CAL-003 | Ao cadastrar ou editar um feriado | Nome vazio (ou só com espaços), com mais de 50 caracteres ou com quebra de linha (pedido feito fora da tela) | Escrever um nome de 1 a 50 caracteres | automated |
 | ERR-CAL-004 | Ao editar ou excluir um feriado | O feriado já foi excluído, por exemplo por outro administrador (a repetição do próprio pedido mostra a mesma mensagem de sucesso, REQ-ACCESS-011) | Nada a fazer; a lista é atualizada | automated |
 | ERR-CAL-005 | Ao confirmar uma mudança que afeta reservas | As reservas afetadas mudaram entre o aviso e a confirmação (outra reserva foi feita ou cancelada, ou outro administrador mudou o calendário) e ainda há reservas afetadas; quando não sobra nenhuma, a mudança é salva direto | Ver o novo número e confirmar de novo, ou desistir | automated |
-| ERR-CAL-006 | Ao abrir a tela ou mandar o pedido sem ser administrador | A pessoa não é administrador (a tela não aparece para o colaborador; acontece com o endereço digitado ou uma requisição feita fora da tela) | Pedir a um administrador | automated |
+| ERR-CAL-006 | Ao abrir a tela ou mandar o pedido sem ser administrador | A pessoa não é administrador (a tela não aparece para o colaborador; acontece com o endereço digitado, uma requisição feita fora da tela ou quem saiu da lista de administradores com a tela aberta) | Pedir a um administrador | automated |
 | ERR-CAL-007 | Ao salvar o horário, ou ao cadastrar, editar ou excluir um feriado | O sistema não conseguiu gravar a mudança | Tentar de novo | automated |
 | ERR-CAL-008 | Ao abrir a tela do calendário | O sistema não conseguiu carregar o horário ou a lista de feriados | Tentar de novo | automated |
 
@@ -92,13 +92,14 @@ Formatos como em [Reservas de salas](reservas-de-salas.md): {data} como 14/12/20
 
 | Quando | Mensagem |
 |---|---|
-| Aviso de reservas afetadas pelo horário (REQ-CAL-009) | "{n} reservas ficam fora do novo horário, das {início} às {fim}. Elas não serão canceladas, e quem reservou vai receber um e-mail, exceto pessoas desativadas. Salvar mesmo assim?" [singular: "1 reserva fica fora do novo horário, das {início} às {fim}. Ela não será cancelada, e quem reservou vai receber um e-mail, exceto se estiver desativado. Salvar mesmo assim?"] |
-| Aviso de reservas afetadas pelo feriado (REQ-CAL-009) | "{n} reservas de {data} ainda não terminaram. Elas não serão canceladas, e quem reservou vai receber um e-mail, exceto pessoas desativadas. Cadastrar o feriado mesmo assim?" [singular: "1 reserva de {data} ainda não terminou. Ela não será cancelada, e quem reservou vai receber um e-mail, exceto se estiver desativado. Cadastrar o feriado mesmo assim?"] |
+| Aviso de reservas afetadas pelo horário (REQ-CAL-009) | "{n} reservas ficam fora do novo horário, das {início} às {fim}. Elas não serão canceladas, e quem reservou vai receber um e-mail, exceto pessoas desativadas ou excluídas. Salvar mesmo assim?" [singular: "1 reserva fica fora do novo horário, das {início} às {fim}. Ela não será cancelada, e quem reservou vai receber um e-mail, exceto se estiver desativado ou excluído. Salvar mesmo assim?"] |
+| Aviso de reservas afetadas pelo feriado (REQ-CAL-009), com {n} igual ao número de reservas afetadas | "{n} reservas de {data} que ainda não terminaram passam a cair em feriado. Elas não serão canceladas, e quem reservou vai receber um e-mail, exceto pessoas desativadas ou excluídas. Cadastrar o feriado mesmo assim?" [singular: "1 reserva de {data} que ainda não terminou passa a cair em feriado. Ela não será cancelada, e quem reservou vai receber um e-mail, exceto se estiver desativado ou excluído. Cadastrar o feriado mesmo assim?"] |
+| Lista sem feriados (REQ-CAL-006) | "Nenhum feriado cadastrado." |
 | Horário salvo | "Horário de funcionamento salvo: das {início} às {fim}, de segunda a sexta." |
 | Feriado cadastrado | "Feriado cadastrado: {data}, {nome}." |
 | Nome do feriado alterado (REQ-CAL-007) | "Feriado de {data} renomeado para {nome}." |
-| Pedido de confirmação da exclusão (REQ-CAL-008) | "Excluir o feriado {nome} de {data}? O dia volta a aceitar reservas." |
-| Feriado excluído | "Feriado excluído. {data} volta a aceitar reservas." |
+| Pedido de confirmação da exclusão (REQ-CAL-008) | "Excluir o feriado {nome} de {data}?" |
+| Feriado excluído | "Feriado de {data} excluído." |
 | Erro ERR-CAL-001 | "O início precisa ser antes do fim, em hora cheia ou meia hora." |
 | Erro ERR-CAL-002 | "Já existe um feriado em {data}: {nome}." |
 | Erro ERR-CAL-003 | "O nome do feriado precisa ter de 1 a 50 caracteres." |
