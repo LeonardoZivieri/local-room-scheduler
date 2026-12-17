@@ -5,7 +5,7 @@ title: Salas
 description: "Cadastro simples das salas de reunião pelo administrador: criar uma sala com nome, descrição e características, editar, desativar, reativar e excluir."
 prefix: ROOM
 audience: administrador
-version: 1.0.0
+version: 2.0.0
 status: approved
 owner: Product
 ---
@@ -25,7 +25,7 @@ Quem age e decide é o administrador, no navegador do computador. Este PRD cobre
 - criar uma sala com nome, descrição e características (pares de nome e valor, como "Capacidade: 8 pessoas" ou "TV: 55 polegadas");
 - editar esses dados;
 - desativar uma sala que vai ser desocupada, e reativá-la;
-- excluir uma sala desativada que não tem reservas futuras.
+- excluir uma sala desativada que não tem reservas futuras nem em andamento.
 
 Este PRD não envia e-mails.
 
@@ -66,7 +66,7 @@ stateDiagram-v2
     Ativa --> Desativada: desativar (as reservas continuam)
     Desativada --> Desativada: editar
     Desativada --> Ativa: reativar
-    Desativada --> Excluida: excluir (sem reservas futuras)
+    Desativada --> Excluida: excluir (sem reservas futuras nem em andamento)
     Excluida --> [*]
 ```
 
@@ -74,7 +74,7 @@ stateDiagram-v2
 
 | ID | Requisito | Fonte | Verificação |
 |---|---|---|---|
-| REQ-ROOM-001 | Só o administrador vê e muda o cadastro de salas. O colaborador não tem acesso a essa tela e vê as salas só na grade de reservas. Quem não entrou no sistema é levado à entrada. Uma pessoa desativada perde o acesso, mesmo que fosse administrador (desativação em [Conta](conta.md)). | Dono do produto, 2026-12-11 | automated |
+| REQ-ROOM-001 | Só o administrador vê e muda o cadastro de salas. O colaborador não tem acesso a essa tela e vê as salas só na grade de reservas. Quem não entrou no sistema é levado à entrada. Uma pessoa desativada perde o acesso (desativação em [Conta](conta.md)); um administrador não é desativado enquanto está na lista de administradores (REQ-ACC-010). | Dono do produto, 2026-12-11 | automated |
 | REQ-ROOM-002 | O administrador vê a lista das salas ativas e desativadas, em ordem alfabética do nome (sem diferenciar maiúsculas nem acentos), com o nome e a situação de cada uma. Salas excluídas não aparecem. Sem nenhuma sala, a lista mostra a mensagem "Nenhuma sala cadastrada." e a opção de criar. | Dono do produto, 2026-12-11 | automated |
 | REQ-ROOM-003 | O administrador cria uma sala informando o nome e, se quiser, a descrição e as características. A sala nasce ativa e aceita reservas na hora. Antes de salvar, o administrador pode desistir, e nada é gravado. Não há limite de salas. | Dono do produto, 2026-12-08 e 2026-12-11 | automated |
 | REQ-ROOM-004 | O nome da sala é obrigatório, com 1 a 30 caracteres, e não pode repetir o de outra sala ativa ou desativada, sem diferenciar maiúsculas nem acentos ("Azul" e "azul" são o mesmo nome). O nome de uma sala excluída pode ser usado de novo. Quando dois administradores salvam o mesmo nome ao mesmo tempo, só um é aceito e o outro recebe ERR-ROOM-002. | Dono do produto, 2026-12-11 | automated |
@@ -85,23 +85,23 @@ stateDiagram-v2
 | REQ-ROOM-009 | O administrador desativa uma sala ativa, depois de confirmar. O pedido de confirmação mostra quantas reservas por acontecer a sala tem. Ao desistir, nada muda. Ao confirmar, a sala deixa de aceitar reservas na hora, e as reservas dela não são canceladas: continuam na grade com o aviso de REQ-BOOK-025, inclusive as que já terminaram. Ninguém recebe e-mail. Se o número de reservas mudar entre o pedido e a confirmação, a sala é desativada mesmo assim. | Dono do produto, 2026-12-11 | automated |
 | REQ-ROOM-010 | O administrador reativa uma sala desativada, sem pedido de confirmação. A sala volta a aceitar reservas na hora, e as reservas dela perdem o aviso "Sala desativada". Ninguém recebe e-mail. | Dono do produto, 2026-12-11 | automated |
 | REQ-ROOM-011 | Desativar uma sala que já foi desativada, ou reativar uma que já foi reativada, por outro administrador depois que a tela foi aberta, não muda nada e não é erro: a tela mostra a mesma mensagem de sucesso de REQ-ROOM-009 ou REQ-ROOM-010 e a situação atual. Isso vale para as duas ações. | Dono do produto, 2026-12-11 | automated |
-| REQ-ROOM-012 | O administrador exclui uma sala desativada que não tem reservas futuras, depois de confirmar. A opção de excluir só aparece em salas desativadas. Uma reserva em andamento ou que já terminou não impede a exclusão. Com reservas futuras, ao escolher excluir o administrador recebe ERR-ROOM-008, sem pedido de confirmação, e as cancela antes em [Gestão de reservas pelo administrador](gestao-de-reservas-pelo-administrador.md). | Dono do produto, 2026-12-11 | automated |
-| REQ-ROOM-013 | Uma sala excluída sai na hora da lista de salas e da grade de reservas (REQ-BOOK-001), junto com a reserva em andamento e as que já terminaram, e não pode ser reativada nem recuperada pela tela. As reservas que ela teve continuam guardadas com o nome que ela tinha ao ser excluída, para [Gestão de reservas pelo administrador](gestao-de-reservas-pelo-administrador.md). | Dono do produto, 2026-12-11 | automated |
+| REQ-ROOM-012 | O administrador exclui uma sala desativada que não tem reservas futuras nem em andamento, depois de confirmar. A opção de excluir só aparece em salas desativadas. Uma reserva que já terminou não impede a exclusão. Com reservas futuras ou em andamento, ao escolher excluir o administrador recebe ERR-ROOM-008, sem pedido de confirmação, e cancela as futuras em [Gestão de reservas pelo administrador](gestao-de-reservas-pelo-administrador.md) e espera a que está em andamento terminar, para que ninguém perca da grade a reserva da reunião que está acontecendo. | Dono do produto, 2026-12-11 | automated |
+| REQ-ROOM-013 | Uma sala excluída sai na hora da lista de salas e da grade de reservas (REQ-BOOK-001), junto com as reservas que já terminaram, e não pode ser reativada nem recuperada pela tela. As reservas que ela teve continuam guardadas com o nome que ela tinha ao ser excluída, para [Gestão de reservas pelo administrador](gestao-de-reservas-pelo-administrador.md). | Dono do produto, 2026-12-11 | automated |
 
 ## Erros
 
-As mensagens de cada erro estão em Mensagens. Em todos os erros, nada é gravado. Nos erros de preenchimento (ERR-ROOM-001 a 006), o formulário continua aberto com o que foi digitado e mostra todos os erros de uma vez. Nos outros, exceto ERR-ROOM-012, a lista de salas é recarregada e mostra a situação atual.
+As mensagens de cada erro estão em Mensagens. Em todos os erros, nada é gravado. Nos erros de preenchimento (ERR-ROOM-001 a 006), o formulário continua aberto com o que foi digitado e mostra todos os erros de uma vez. Em ERR-ROOM-011 ao criar ou editar, o formulário também continua aberto com o que foi digitado, para tentar de novo. Nos outros, exceto ERR-ROOM-012, a lista de salas é recarregada e mostra a situação atual.
 
 | ID | Quando acontece | Causa | Como resolver | Verificação |
 |---|---|---|---|---|
 | ERR-ROOM-001 | Ao criar ou editar uma sala | Nome vazio (ou só com espaços) ou com mais de 30 caracteres | Escrever um nome de 1 a 30 caracteres | automated |
-| ERR-ROOM-002 | Ao criar ou editar uma sala | Já existe sala ativa ou desativada com esse nome, às vezes criada segundos antes por outro administrador | Escolher outro nome, ou reativar a sala desativada que tem esse nome | automated |
+| ERR-ROOM-002 | Ao criar ou editar uma sala | Já existe sala ativa ou desativada com esse nome, às vezes criada segundos antes por outro administrador (a repetição do próprio pedido de criar ou editar mostra a mesma mensagem de sucesso, REQ-ACCESS-011) | Escolher outro nome, ou reativar a sala desativada que tem esse nome | automated |
 | ERR-ROOM-003 | Ao criar ou editar uma sala | Descrição com mais de 500 caracteres | Encurtar a descrição | automated |
 | ERR-ROOM-004 | Ao criar ou editar uma sala | Característica com nome vazio ou com mais de 30 caracteres, ou valor vazio ou com mais de 50 caracteres | Preencher nome e valor dentro dos limites, ou remover a característica | automated |
 | ERR-ROOM-005 | Ao criar ou editar uma sala | Duas características com o mesmo nome | Juntar as duas em uma só, ou mudar o nome de uma delas | automated |
 | ERR-ROOM-006 | Ao criar ou editar uma sala | Mais de 20 características (a tela não deixa adicionar a 21ª; acontece com uma requisição feita fora da tela) | Ficar com até 20 características | automated |
-| ERR-ROOM-007 | Ao editar, desativar, reativar ou excluir uma sala | A sala foi excluída por outro administrador depois que a tela foi aberta | Nada a fazer; a lista é atualizada | automated |
-| ERR-ROOM-008 | Ao escolher excluir uma sala | A sala tem reservas futuras | Cancelar essas reservas em [Gestão de reservas pelo administrador](gestao-de-reservas-pelo-administrador.md) e excluir de novo | automated |
+| ERR-ROOM-007 | Ao editar, desativar, reativar ou excluir uma sala | A sala foi excluída por outro administrador depois que a tela foi aberta (a repetição do próprio pedido de excluir mostra a mesma mensagem de sucesso, REQ-ACCESS-011) | Nada a fazer; a lista é atualizada | automated |
+| ERR-ROOM-008 | Ao escolher excluir uma sala | A sala tem reservas futuras ou em andamento | Cancelar as futuras em [Gestão de reservas pelo administrador](gestao-de-reservas-pelo-administrador.md), esperar a que está em andamento terminar e excluir de novo | automated |
 | ERR-ROOM-009 | Ao excluir uma sala | A sala está ativa (foi reativada por outro administrador depois que a tela foi aberta, ou a requisição foi feita fora da tela) | Desativar a sala antes de excluir | automated |
 | ERR-ROOM-010 | Ao abrir a tela ou mandar o pedido sem ser administrador | A pessoa não é administrador (a tela não aparece para o colaborador; acontece com o endereço digitado ou uma requisição feita fora da tela) | Pedir a um administrador | automated |
 | ERR-ROOM-011 | Ao criar, editar, desativar, reativar ou excluir uma sala | O sistema não conseguiu gravar a mudança | Tentar de novo; se continuar, avisar quem mantém o sistema | automated |
@@ -129,7 +129,7 @@ As mensagens de cada erro estão em Mensagens. Em todos os erros, nada é gravad
 | Erro ERR-ROOM-005 | "A característica {nome da característica} aparece mais de uma vez.", com o nome escrito como na primeira vez em que aparece |
 | Erro ERR-ROOM-006 | "Uma sala pode ter até 20 características." |
 | Erro ERR-ROOM-007 | "Essa sala não existe mais." |
-| Erro ERR-ROOM-008 | "{sala} ainda tem {n} reservas futuras. Cancele-as em Gestão de reservas antes de excluir." [singular: "{sala} ainda tem 1 reserva futura. Cancele-a em Gestão de reservas antes de excluir."] |
+| Erro ERR-ROOM-008 | "{sala} ainda tem {n} reservas que não terminaram. Cancele as futuras em Gestão de reservas e, se houver uma em andamento, espere que termine antes de excluir." [singular: "{sala} ainda tem 1 reserva que não terminou. Cancele-a em Gestão de reservas, ou espere que termine, antes de excluir."] |
 | Erro ERR-ROOM-009 | "Desative a sala antes de excluí-la." |
 | Erro ERR-ROOM-010 | "Só administradores podem ver e mudar as salas." |
 | Erro ERR-ROOM-011 | "Não foi possível salvar. Tente de novo em instantes." |
@@ -158,4 +158,4 @@ As mensagens de cada erro estão em Mensagens. Em todos os erros, nada é gravad
 | Fórmulas | Não se aplica |
 | Saída e cancelamento de cada estado visível | Ativa: editar ou desativar (REQ-ROOM-008, 009). Desativada: editar, reativar ou excluir (REQ-ROOM-008, 010, 012). Excluída: sem saída (REQ-ROOM-013). Formulário de criar ou editar: salvar ou desistir (REQ-ROOM-003, 008). Pedido de confirmação de desativar ou excluir: confirmar ou desistir (REQ-ROOM-009, 012) |
 | Qualidade que o cliente percebe, com números | Não se aplica além do que vale para todo o sistema: tela de uso raro, de um administrador |
-| O que não pode acontecer | Colaborador mudar o cadastro de salas (REQ-ROOM-001, ERR-ROOM-010); duas salas com o mesmo nome (REQ-ROOM-004); reserva cancelada por desativar a sala (REQ-ROOM-009); excluir sala com reservas futuras (REQ-ROOM-012, ERR-ROOM-008); pessoa desativada mexer no cadastro (REQ-ROOM-001); excluir sala ativa (ERR-ROOM-009); reserva passada perder o nome da sala (REQ-ROOM-013) |
+| O que não pode acontecer | Colaborador mudar o cadastro de salas (REQ-ROOM-001, ERR-ROOM-010); duas salas com o mesmo nome (REQ-ROOM-004); reserva cancelada por desativar a sala (REQ-ROOM-009); excluir sala com reservas futuras ou em andamento (REQ-ROOM-012, ERR-ROOM-008); pessoa desativada mexer no cadastro (REQ-ROOM-001); excluir sala ativa (ERR-ROOM-009); reserva passada perder o nome da sala (REQ-ROOM-013) |
